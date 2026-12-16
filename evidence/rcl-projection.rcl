@@ -1,0 +1,6 @@
+reality SIProjection {
+  facet si.root : Text = "17ebedd41618f2d7bf6401e03b4d150f071f2541a18258ff389b06c13315ca56"
+  facet si.count : Text = "1"
+  facet si.edge0.source : Text = "vertex-a"
+  facet si.edge0.target : Text = "vertex-c"
+}

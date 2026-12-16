@@ -1,0 +1,5 @@
+(module assemble
+  (clause assemble ((recipe $entry $rows)) (program $entry (! assemble-rows $rows)))
+  (clause assemble-rows (nil) nil)
+  (clause assemble-rows ((cons (unit $name $formal $body) $tail))
+    (cons (decl $name $formal $body) (! assemble-rows $tail))))

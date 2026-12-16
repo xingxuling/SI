@@ -1,0 +1,1655 @@
+["rl4-source","start",
+["cons",
+  ["clause", "decode",
+    ["cons",
+      ["p-node", "cons",
+        ["cons",
+          ["p-node", "word",
+            ["cons",
+              ["p-var","pc"],
+              ["cons",["p-lit","EXTENDED_ARG"],["cons",["p-var","a"],["cons",["p-var","caches"],"nil"]]]
+            ]
+          ],
+          ["cons",
+            ["p-node", "cons",
+              ["cons",
+                ["p-node", "word",
+                  ["cons",
+                    ["p-var","i"],
+                    ["cons",["p-var","opcode"],["cons",["p-var","b"],["cons",["p-var","k"],"nil"]]]
+                  ]
+                ],
+                ["cons",["p-var","rest"],"nil"]
+              ]
+            ],
+            "nil"
+          ]
+        ]
+      ],
+      "nil"
+    ],
+    ["e-call", "prefixed",
+      ["cons",
+        ["e-call","nonzero",["cons",["e-var","a"],"nil"]],
+        ["cons",
+          ["e-call","wide-op",["cons",["e-var","opcode"],"nil"]],
+          ["cons",
+            ["e-var","pc"],
+            ["cons",
+              ["e-var","opcode"],
+              ["cons",
+                ["e-call", "combine-byte",
+                  ["cons",
+                    ["e-var","b"],
+                    ["cons",
+                      ["e-var","a"],
+                      ["cons",
+                        ["e-node", "cons",
+                          ["cons",
+                            ["e-lit","s"],
+                            ["cons",
+                              ["e-node", "cons",
+                                ["cons",
+                                  ["e-lit","s"],
+                                  ["cons",
+                                    ["e-node", "cons",
+                                      ["cons",
+                                        ["e-lit","s"],
+                                        ["cons",
+                                          ["e-node", "cons",
+                                            ["cons",
+                                              ["e-lit","s"],
+                                              ["cons",
+                                                ["e-node", "cons",
+                                                  ["cons",
+                                                    ["e-lit","s"],
+                                                    ["cons",
+                                                      ["e-node", "cons",
+                                                        ["cons",
+                                                          ["e-lit","s"],
+                                                          ["cons",
+                                                            ["e-node", "cons",
+                                                              ["cons",
+                                                                ["e-lit","s"],
+                                                                ["cons",
+                                                                  ["e-node", "cons",
+                                                                    ["cons",
+                                                                      ["e-lit","s"],
+                                                                      ["cons",["e-lit","nil"],"nil"]
+                                                                    ]
+                                                                  ],
+                                                                  "nil"
+                                                                ]
+                                                              ]
+                                                            ],
+                                                            "nil"
+                                                          ]
+                                                        ]
+                                                      ],
+                                                      "nil"
+                                                    ]
+                                                  ]
+                                                ],
+                                                "nil"
+                                              ]
+                                            ]
+                                          ],
+                                          "nil"
+                                        ]
+                                      ]
+                                    ],
+                                    "nil"
+                                  ]
+                                ]
+                              ],
+                              "nil"
+                            ]
+                          ]
+                        ],
+                        "nil"
+                      ]
+                    ]
+                  ]
+                ],
+                ["cons",
+                  ["e-call","drop-cache",["cons",["e-var","k"],["cons",["e-var","rest"],"nil"]]],
+                  "nil"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "decode",
+    ["cons",
+      ["p-node", "cons",
+        ["cons",
+          ["p-node", "word",
+            ["cons",
+              ["p-var","pc"],
+              ["cons",["p-var","opcode"],["cons",["p-var","a"],["cons",["p-var","k"],"nil"]]]
+            ]
+          ],
+          ["cons",["p-var","rest"],"nil"]
+        ]
+      ],
+      "nil"
+    ],
+    ["e-call", "decoded",
+      ["cons",
+        ["e-var","opcode"],
+        ["cons",
+          ["e-var","a"],
+          ["cons",
+            ["e-var","pc"],
+            ["cons",["e-call","drop-cache",["cons",["e-var","k"],["cons",["e-var","rest"],"nil"]]],"nil"]
+          ]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "prefixed",
+    ["cons",
+      ["p-lit","yes"],
+      ["cons",
+        ["p-lit","yes"],
+        ["cons",
+          ["p-var","pc"],
+          ["cons",["p-var","opcode"],["cons",["p-var","a"],["cons",["p-var","rest"],"nil"]]]
+        ]
+      ]
+    ],
+    ["e-call", "decoded",
+      ["cons",
+        ["e-var","opcode"],
+        ["cons",["e-var","a"],["cons",["e-var","pc"],["cons",["e-var","rest"],"nil"]]]
+      ]
+    ]
+  ],
+["cons",
+  ["clause","wide-op",["cons",["p-lit","LOAD_FAST"],"nil"],["e-lit","yes"]],
+["cons",
+  ["clause","wide-op",["cons",["p-lit","STORE_FAST"],"nil"],["e-lit","yes"]],
+["cons",
+  ["clause","wide-op",["cons",["p-lit","LOAD_CONST"],"nil"],["e-lit","yes"]],
+["cons",
+  ["clause","wide-op",["cons",["p-lit","LOAD_GLOBAL"],"nil"],["e-lit","yes"]],
+["cons",
+  ["clause","wide-op",["cons",["p-lit","POP_JUMP_FORWARD_IF_FALSE"],"nil"],["e-lit","yes"]],
+["cons",
+  ["clause","nonzero",["cons",["p-lit","z"],"nil"],["e-lit","no"]],
+["cons",
+  ["clause","nonzero",["cons",["p-var","a"],"nil"],["e-lit","yes"]],
+["cons",
+  ["clause", "combine-byte",
+    ["cons",["p-var","a"],["cons",["p-var","b"],["cons",["p-lit","nil"],"nil"]]],
+    ["e-var","b"]
+  ],
+["cons",
+  ["clause", "combine-byte",
+    ["cons",
+      ["p-lit","z"],
+      ["cons",
+        ["p-var","b"],
+        ["cons",["p-node","cons",["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "lo",
+      ["cons",
+        ["e-call", "combine-byte",
+          ["cons",["e-lit","z"],["cons",["e-var","b"],["cons",["e-var","xs"],"nil"]]]
+        ],
+        "nil"
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "combine-byte",
+    ["cons",
+      ["p-node","lo",["cons",["p-var","a"],"nil"]],
+      ["cons",
+        ["p-var","b"],
+        ["cons",["p-node","cons",["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "lo",
+      ["cons",
+        ["e-call", "combine-byte",
+          ["cons",["e-var","a"],["cons",["e-var","b"],["cons",["e-var","xs"],"nil"]]]
+        ],
+        "nil"
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "combine-byte",
+    ["cons",
+      ["p-node","hi",["cons",["p-var","a"],"nil"]],
+      ["cons",
+        ["p-var","b"],
+        ["cons",["p-node","cons",["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "hi",
+      ["cons",
+        ["e-call", "combine-byte",
+          ["cons",["e-var","a"],["cons",["e-var","b"],["cons",["e-var","xs"],"nil"]]]
+        ],
+        "nil"
+      ]
+    ]
+  ],
+["cons",
+  ["clause","drop-cache",["cons",["p-lit","z"],["cons",["p-var","rest"],"nil"]],["e-var","rest"]],
+["cons",
+  ["clause", "drop-cache",
+    ["cons",
+      ["p-var","k"],
+      ["cons",
+        ["p-node", "cons",
+          ["cons",
+            ["p-node", "word",
+              ["cons",
+                ["p-var","pc"],
+                ["cons",["p-lit","CACHE"],["cons",["p-lit","z"],["cons",["p-var","caches"],"nil"]]]
+              ]
+            ],
+            ["cons",["p-var","rest"],"nil"]
+          ]
+        ],
+        "nil"
+      ]
+    ],
+    ["e-call", "drop-cache",
+      ["cons",["e-call","dec",["cons",["e-var","k"],"nil"]],["cons",["e-var","rest"],"nil"]]
+    ]
+  ],
+["cons",
+  ["clause", "decoded",
+    ["cons",
+      ["p-lit","RETURN_VALUE"],
+      ["cons",["p-var","a"],["cons",["p-var","pc"],["cons",["p-lit","nil"],"nil"]]]
+    ],
+    ["e-node", "decoded",
+      ["cons",
+        ["e-node", "instruction",
+          ["cons",
+            ["e-lit","RETURN_VALUE"],
+            ["cons",["e-var","a"],["cons",["e-var","pc"],["cons",["e-lit","end"],"nil"]]]
+          ]
+        ],
+        ["cons",["e-lit","nil"],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "decoded",
+    ["cons",
+      ["p-var","opcode"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",
+          ["p-var","pc"],
+          ["cons",
+            ["p-node", "cons",
+              ["cons",
+                ["p-node", "word",
+                  ["cons",
+                    ["p-var","next"],
+                    ["cons",["p-var","x"],["cons",["p-var","b"],["cons",["p-var","k"],"nil"]]]
+                  ]
+                ],
+                ["cons",["p-var","rest"],"nil"]
+              ]
+            ],
+            "nil"
+          ]
+        ]
+      ]
+    ],
+    ["e-node", "decoded",
+      ["cons",
+        ["e-node", "instruction",
+          ["cons",
+            ["e-var","opcode"],
+            ["cons",["e-var","a"],["cons",["e-var","pc"],["cons",["e-var","next"],"nil"]]]
+          ]
+        ],
+        ["cons",
+          ["e-node", "cons",
+            ["cons",
+              ["e-node", "word",
+                ["cons",
+                  ["e-var","next"],
+                  ["cons",["e-var","x"],["cons",["e-var","b"],["cons",["e-var","k"],"nil"]]]
+                ]
+              ],
+              ["cons",["e-var","rest"],"nil"]
+            ]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "start",
+    ["cons",["p-var","a"],"nil"],
+    ["e-node", "state",
+      ["cons",
+        ["e-lit","nil"],
+        ["cons",
+          ["e-node", "reachable",
+            ["cons",
+              ["e-lit","nil"],
+              ["cons",["e-call","params",["cons",["e-lit","z"],["cons",["e-var","a"],"nil"]]],"nil"]
+            ]
+          ],
+          ["cons",["e-lit","start"],"nil"]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause","params",["cons",["p-var","a"],["cons",["p-var","a"],"nil"]],["e-lit","nil"]],
+["cons",
+  ["clause", "params",
+    ["cons",["p-var","a"],["cons",["p-var","b"],"nil"]],
+    ["e-node", "cons",
+      ["cons",
+        ["e-var","a"],
+        ["cons",
+          ["e-call", "params",
+            ["cons",["e-call","inc",["cons",["e-var","a"],"nil"]],["cons",["e-var","b"],"nil"]]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "finish",
+    ["cons",
+      ["p-node", "state",
+        ["cons",["p-lit","nil"],["cons",["p-lit","dead"],["cons",["p-lit","next"],"nil"]]]
+      ],
+      "nil"
+    ],
+    ["e-lit","verified"]
+  ],
+["cons",
+  ["clause", "advance",
+    ["cons",
+      ["p-node", "instruction",
+        ["cons",
+          ["p-var","opcode"],
+          ["cons",["p-var","a"],["cons",["p-var","pc"],["cons",["p-var","next"],"nil"]]]
+        ]
+      ],
+      ["cons",
+        ["p-node", "context",
+          ["cons",
+            ["p-var","locals"],
+            ["cons",["p-var","k"],["cons",["p-var","globals"],["cons",["p-var","peak"],"nil"]]]
+          ]
+        ],
+        ["cons",
+          ["p-node", "state",
+            ["cons",["p-var","edges"],["cons",["p-var","flow"],["cons",["p-var","previous"],"nil"]]]
+          ],
+          "nil"
+        ]
+      ]
+    ],
+    ["e-call", "transfer",
+      ["cons",
+        ["e-call", "operand",
+          ["cons",
+            ["e-var","opcode"],
+            ["cons",
+              ["e-var","a"],
+              ["cons",
+                ["e-var","pc"],
+                ["cons",
+                  ["e-var","next"],
+                  ["cons",
+                    ["e-node", "context",
+                      ["cons",
+                        ["e-var","locals"],
+                        ["cons",
+                          ["e-var","k"],
+                          ["cons",["e-var","globals"],["cons",["e-var","peak"],"nil"]]
+                        ]
+                      ]
+                    ],
+                    "nil"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        ["cons",
+          ["e-var","previous"],
+          ["cons",
+            ["e-call", "arrive",
+              ["cons",["e-var","pc"],["cons",["e-var","edges"],["cons",["e-var","flow"],"nil"]]]
+            ],
+            ["cons",["e-var","peak"],"nil"]
+          ]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","RESUME"],
+      ["cons",
+        ["p-lit","z"],
+        ["cons",["p-lit","z"],["cons",["p-var","next"],["cons",["p-var","stack"],"nil"]]]
+      ]
+    ],
+    ["e-node", "effect",
+      ["cons",["e-lit","regular"],["cons",["e-lit","resume"],["cons",["e-lit","z"],"nil"]]]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","LOAD_FAST"],
+      ["cons",
+        ["p-var","i"],
+        ["cons",
+          ["p-var","pc"],
+          ["cons",
+            ["p-var","next"],
+            ["cons",
+              ["p-node", "context",
+                ["cons",
+                  ["p-var","locals"],
+                  ["cons",["p-var","k"],["cons",["p-var","globals"],["cons",["p-var","peak"],"nil"]]]
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ]
+      ]
+    ],
+    ["e-call", "allow",
+      ["cons",
+        ["e-call","below",["cons",["e-var","i"],["cons",["e-var","locals"],"nil"]]],
+        ["cons",
+          ["e-node", "effect",
+            ["cons",["e-lit","regular"],["cons",["e-lit","read"],["cons",["e-var","i"],"nil"]]]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","STORE_FAST"],
+      ["cons",
+        ["p-var","i"],
+        ["cons",
+          ["p-var","pc"],
+          ["cons",
+            ["p-var","next"],
+            ["cons",
+              ["p-node", "context",
+                ["cons",
+                  ["p-var","locals"],
+                  ["cons",["p-var","k"],["cons",["p-var","globals"],["cons",["p-var","peak"],"nil"]]]
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ]
+      ]
+    ],
+    ["e-call", "allow",
+      ["cons",
+        ["e-call","below",["cons",["e-var","i"],["cons",["e-var","locals"],"nil"]]],
+        ["cons",
+          ["e-node", "effect",
+            ["cons",["e-lit","regular"],["cons",["e-lit","write"],["cons",["e-var","i"],"nil"]]]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","LOAD_CONST"],
+      ["cons",
+        ["p-var","i"],
+        ["cons",
+          ["p-var","pc"],
+          ["cons",
+            ["p-var","next"],
+            ["cons",
+              ["p-node", "context",
+                ["cons",
+                  ["p-var","locals"],
+                  ["cons",["p-var","k"],["cons",["p-var","globals"],["cons",["p-var","peak"],"nil"]]]
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ]
+      ]
+    ],
+    ["e-call", "allow",
+      ["cons",
+        ["e-call","below",["cons",["e-var","i"],["cons",["e-var","k"],"nil"]]],
+        ["cons",
+          ["e-node", "effect",
+            ["cons",["e-lit","regular"],["cons",["e-lit","push"],["cons",["e-lit","z"],"nil"]]]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","LOAD_GLOBAL"],
+      ["cons",
+        ["p-node","hi",["cons",["p-var","i"],"nil"]],
+        ["cons",
+          ["p-var","pc"],
+          ["cons",
+            ["p-var","next"],
+            ["cons",
+              ["p-node", "context",
+                ["cons",
+                  ["p-var","locals"],
+                  ["cons",["p-var","k"],["cons",["p-var","globals"],["cons",["p-var","peak"],"nil"]]]
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ]
+      ]
+    ],
+    ["e-node", "effect",
+      ["cons",
+        ["e-lit","regular"],
+        ["cons",
+          ["e-lit","global"],
+          ["cons",["e-call","lookup",["cons",["e-var","i"],["cons",["e-var","globals"],"nil"]]],"nil"]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","POP_JUMP_FORWARD_IF_FALSE"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-var","pc"],["cons",["p-var","next"],["cons",["p-var","stack"],"nil"]]]
+      ]
+    ],
+    ["e-node", "effect",
+      ["cons",
+        ["e-lit","regular"],
+        ["cons",
+          ["e-lit","branch"],
+          ["cons",["e-call","plus",["cons",["e-var","next"],["cons",["e-var","a"],"nil"]]],"nil"]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","BUILD_TUPLE"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-var","pc"],["cons",["p-var","next"],["cons",["p-var","stack"],"nil"]]]
+      ]
+    ],
+    ["e-call", "allow",
+      ["cons",
+        ["e-call", "at-most",
+          ["cons",
+            ["e-var","a"],
+            ["cons",
+              ["e-node", "hi",
+                ["cons",
+                  ["e-node", "lo",
+                    ["cons",
+                      ["e-node", "lo",
+                        ["cons",
+                          ["e-node", "lo",
+                            ["cons",
+                              ["e-node","lo",["cons",["e-node","hi",["cons",["e-lit","z"],"nil"]],"nil"]],
+                              "nil"
+                            ]
+                          ],
+                          "nil"
+                        ]
+                      ],
+                      "nil"
+                    ]
+                  ],
+                  "nil"
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ],
+        ["cons",
+          ["e-node", "effect",
+            ["cons",["e-lit","regular"],["cons",["e-lit","replace"],["cons",["e-var","a"],"nil"]]]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","COMPARE_OP"],
+      ["cons",
+        ["p-node","lo",["cons",["p-node","hi",["cons",["p-lit","z"],"nil"]],"nil"]],
+        ["cons",["p-var","pc"],["cons",["p-var","next"],["cons",["p-var","stack"],"nil"]]]
+      ]
+    ],
+    ["e-node", "effect",
+      ["cons",
+        ["e-lit","regular"],
+        ["cons",
+          ["e-lit","replace"],
+          ["cons",["e-node","lo",["cons",["e-node","hi",["cons",["e-lit","z"],"nil"]],"nil"]],"nil"]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","BINARY_SUBSCR"],
+      ["cons",
+        ["p-lit","z"],
+        ["cons",["p-var","pc"],["cons",["p-var","next"],["cons",["p-var","stack"],"nil"]]]
+      ]
+    ],
+    ["e-node", "effect",
+      ["cons",
+        ["e-lit","regular"],
+        ["cons",
+          ["e-lit","replace"],
+          ["cons",["e-node","lo",["cons",["e-node","hi",["cons",["e-lit","z"],"nil"]],"nil"]],"nil"]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","RETURN_VALUE"],
+      ["cons",
+        ["p-lit","z"],
+        ["cons",["p-var","pc"],["cons",["p-var","next"],["cons",["p-var","stack"],"nil"]]]
+      ]
+    ],
+    ["e-node", "effect",
+      ["cons",["e-lit","regular"],["cons",["e-lit","return"],["cons",["e-lit","z"],"nil"]]]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","PRECALL"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-var","pc"],["cons",["p-var","next"],["cons",["p-var","stack"],"nil"]]]
+      ]
+    ],
+    ["e-call", "allow",
+      ["cons",
+        ["e-call", "at-most",
+          ["cons",
+            ["e-var","a"],
+            ["cons",
+              ["e-node", "hi",
+                ["cons",
+                  ["e-node", "lo",
+                    ["cons",
+                      ["e-node", "lo",
+                        ["cons",
+                          ["e-node", "lo",
+                            ["cons",
+                              ["e-node","lo",["cons",["e-node","hi",["cons",["e-lit","z"],"nil"]],"nil"]],
+                              "nil"
+                            ]
+                          ],
+                          "nil"
+                        ]
+                      ],
+                      "nil"
+                    ]
+                  ],
+                  "nil"
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ],
+        ["cons",
+          ["e-node", "effect",
+            ["cons",["e-lit","pre"],["cons",["e-lit","check-call"],["cons",["e-var","a"],"nil"]]]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "operand",
+    ["cons",
+      ["p-lit","CALL"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-var","pc"],["cons",["p-var","next"],["cons",["p-var","stack"],"nil"]]]
+      ]
+    ],
+    ["e-call", "allow",
+      ["cons",
+        ["e-call", "at-most",
+          ["cons",
+            ["e-var","a"],
+            ["cons",
+              ["e-node", "hi",
+                ["cons",
+                  ["e-node", "lo",
+                    ["cons",
+                      ["e-node", "lo",
+                        ["cons",
+                          ["e-node", "lo",
+                            ["cons",
+                              ["e-node","lo",["cons",["e-node","hi",["cons",["e-lit","z"],"nil"]],"nil"]],
+                              "nil"
+                            ]
+                          ],
+                          "nil"
+                        ]
+                      ],
+                      "nil"
+                    ]
+                  ],
+                  "nil"
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ],
+        ["cons",
+          ["e-node", "effect",
+            ["cons",["e-lit","call"],["cons",["e-lit","call"],["cons",["e-var","a"],"nil"]]]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "lookup",
+    ["cons",
+      ["p-var","i"],
+      ["cons",
+        ["p-node", "cons",
+          ["cons",
+            ["p-node","function",["cons",["p-var","i"],["cons",["p-var","a"],"nil"]]],
+            ["cons",["p-var","rest"],"nil"]
+          ]
+        ],
+        "nil"
+      ]
+    ],
+    ["e-var","a"]
+  ],
+["cons",
+  ["clause", "lookup",
+    ["cons",
+      ["p-var","i"],
+      ["cons",["p-node","cons",["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],"nil"]
+    ],
+    ["e-call","lookup",["cons",["e-var","i"],["cons",["e-var","xs"],"nil"]]]
+  ],
+["cons",
+  ["clause","allow",["cons",["p-lit","yes"],["cons",["p-var","x"],"nil"]],["e-var","x"]],
+["cons",
+  ["clause", "transfer",
+    ["cons",
+      ["p-node", "effect",
+        ["cons",["p-var","category"],["cons",["p-var","action"],["cons",["p-var","a"],"nil"]]]
+      ],
+      ["cons",
+        ["p-var","previous"],
+        ["cons",
+          ["p-node", "arrival",
+            ["cons",["p-var","flow"],["cons",["p-var","edges"],["cons",["p-var","hit"],"nil"]]]
+          ],
+          ["cons",["p-var","peak"],"nil"]
+        ]
+      ]
+    ],
+    ["e-call", "pair",
+      ["cons",
+        ["e-var","previous"],
+        ["cons",
+          ["e-var","category"],
+          ["cons",
+            ["e-var","action"],
+            ["cons",
+              ["e-var","a"],
+              ["cons",
+                ["e-var","hit"],
+                ["cons",
+                  ["e-var","peak"],
+                  ["cons",
+                    ["e-call", "update",
+                      ["cons",["e-var","action"],["cons",["e-var","a"],["cons",["e-var","flow"],"nil"]]]
+                    ],
+                    ["cons",["e-var","edges"],"nil"]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "pair",
+    ["cons",
+      ["p-lit","start"],
+      ["cons",
+        ["p-lit","regular"],
+        ["cons",
+          ["p-lit","resume"],
+          ["cons",
+            ["p-lit","z"],
+            ["cons",
+              ["p-var","hit"],
+              ["cons",["p-var","peak"],["cons",["p-var","flow"],["cons",["p-var","edges"],"nil"]]]
+            ]
+          ]
+        ]
+      ]
+    ],
+    ["e-call", "checked",
+      ["cons",
+        ["e-lit","next"],
+        ["cons",["e-var","peak"],["cons",["e-var","flow"],["cons",["e-var","edges"],"nil"]]]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "pair",
+    ["cons",
+      ["p-lit","next"],
+      ["cons",
+        ["p-lit","regular"],
+        ["cons",
+          ["p-var","action"],
+          ["cons",
+            ["p-var","a"],
+            ["cons",
+              ["p-var","hit"],
+              ["cons",["p-var","peak"],["cons",["p-var","flow"],["cons",["p-var","edges"],"nil"]]]
+            ]
+          ]
+        ]
+      ]
+    ],
+    ["e-call", "next",
+      ["cons",
+        ["e-var","action"],
+        ["cons",
+          ["e-var","a"],
+          ["cons",["e-var","peak"],["cons",["e-var","flow"],["cons",["e-var","edges"],"nil"]]]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "pair",
+    ["cons",
+      ["p-lit","next"],
+      ["cons",
+        ["p-lit","pre"],
+        ["cons",
+          ["p-lit","check-call"],
+          ["cons",
+            ["p-var","a"],
+            ["cons",
+              ["p-var","hit"],
+              ["cons",["p-var","peak"],["cons",["p-var","flow"],["cons",["p-var","edges"],"nil"]]]
+            ]
+          ]
+        ]
+      ]
+    ],
+    ["e-call", "checked",
+      ["cons",
+        ["e-node","await",["cons",["e-var","a"],"nil"]],
+        ["cons",["e-var","peak"],["cons",["e-var","flow"],["cons",["e-var","edges"],"nil"]]]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "pair",
+    ["cons",
+      ["p-node","await",["cons",["p-var","a"],"nil"]],
+      ["cons",
+        ["p-lit","call"],
+        ["cons",
+          ["p-lit","call"],
+          ["cons",
+            ["p-var","a"],
+            ["cons",
+              ["p-lit","no"],
+              ["cons",["p-var","peak"],["cons",["p-var","flow"],["cons",["p-var","edges"],"nil"]]]
+            ]
+          ]
+        ]
+      ]
+    ],
+    ["e-call", "checked",
+      ["cons",
+        ["e-lit","next"],
+        ["cons",["e-var","peak"],["cons",["e-var","flow"],["cons",["e-var","edges"],"nil"]]]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "next",
+    ["cons",
+      ["p-lit","branch"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-var","peak"],["cons",["p-var","flow"],["cons",["p-var","edges"],"nil"]]]
+      ]
+    ],
+    ["e-call", "checked",
+      ["cons",
+        ["e-lit","next"],
+        ["cons",
+          ["e-var","peak"],
+          ["cons",
+            ["e-var","flow"],
+            ["cons",
+              ["e-node", "cons",
+                ["cons",
+                  ["e-node","edge",["cons",["e-var","a"],["cons",["e-var","flow"],"nil"]]],
+                  ["cons",["e-var","edges"],"nil"]
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "next",
+    ["cons",
+      ["p-var","action"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-var","peak"],["cons",["p-var","flow"],["cons",["p-var","edges"],"nil"]]]
+      ]
+    ],
+    ["e-call", "checked",
+      ["cons",
+        ["e-lit","next"],
+        ["cons",["e-var","peak"],["cons",["e-var","flow"],["cons",["e-var","edges"],"nil"]]]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "checked",
+    ["cons",
+      ["p-var","previous"],
+      ["cons",["p-var","peak"],["cons",["p-lit","dead"],["cons",["p-var","edges"],"nil"]]]
+    ],
+    ["e-node", "state",
+      ["cons",["e-var","edges"],["cons",["e-lit","dead"],["cons",["e-var","previous"],"nil"]]]
+    ]
+  ],
+["cons",
+  ["clause", "checked",
+    ["cons",
+      ["p-var","previous"],
+      ["cons",
+        ["p-var","peak"],
+        ["cons",
+          ["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],
+          ["cons",["p-var","edges"],"nil"]
+        ]
+      ]
+    ],
+    ["e-call", "allow",
+      ["cons",
+        ["e-call", "at-most",
+          ["cons",
+            ["e-call","length",["cons",["e-var","stack"],["cons",["e-lit","z"],"nil"]]],
+            ["cons",["e-var","peak"],"nil"]
+          ]
+        ],
+        ["cons",
+          ["e-node", "state",
+            ["cons",
+              ["e-var","edges"],
+              ["cons",
+                ["e-node","reachable",["cons",["e-var","stack"],["cons",["e-var","slots"],"nil"]]],
+                ["cons",["e-var","previous"],"nil"]
+              ]
+            ]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "arrive",
+    ["cons",["p-var","pc"],["cons",["p-lit","nil"],["cons",["p-var","flow"],"nil"]]],
+    ["e-node","arrival",["cons",["e-var","flow"],["cons",["e-lit","nil"],["cons",["e-lit","no"],"nil"]]]]
+  ],
+["cons",
+  ["clause", "arrive",
+    ["cons",
+      ["p-var","pc"],
+      ["cons",
+        ["p-node", "cons",
+          ["cons",
+            ["p-node","edge",["cons",["p-var","pc"],["cons",["p-var","x"],"nil"]]],
+            ["cons",["p-var","edges"],"nil"]
+          ]
+        ],
+        ["cons",["p-var","flow"],"nil"]
+      ]
+    ],
+    ["e-call", "target-hit",
+      ["cons",
+        ["e-call", "arrive",
+          ["cons",
+            ["e-var","pc"],
+            ["cons",
+              ["e-var","edges"],
+              ["cons",["e-call","meet",["cons",["e-var","flow"],["cons",["e-var","x"],"nil"]]],"nil"]
+            ]
+          ]
+        ],
+        "nil"
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "arrive",
+    ["cons",
+      ["p-var","pc"],
+      ["cons",
+        ["p-node","cons",["cons",["p-var","edge"],["cons",["p-var","edges"],"nil"]]],
+        ["cons",["p-var","flow"],"nil"]
+      ]
+    ],
+    ["e-call", "preserve",
+      ["cons",
+        ["e-var","edge"],
+        ["cons",
+          ["e-call", "arrive",
+            ["cons",["e-var","pc"],["cons",["e-var","edges"],["cons",["e-var","flow"],"nil"]]]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "target-hit",
+    ["cons",
+      ["p-node", "arrival",
+        ["cons",["p-var","flow"],["cons",["p-var","edges"],["cons",["p-var","hit"],"nil"]]]
+      ],
+      "nil"
+    ],
+    ["e-node", "arrival",
+      ["cons",["e-var","flow"],["cons",["e-var","edges"],["cons",["e-lit","yes"],"nil"]]]
+    ]
+  ],
+["cons",
+  ["clause", "preserve",
+    ["cons",
+      ["p-var","edge"],
+      ["cons",
+        ["p-node", "arrival",
+          ["cons",["p-var","flow"],["cons",["p-var","edges"],["cons",["p-var","hit"],"nil"]]]
+        ],
+        "nil"
+      ]
+    ],
+    ["e-node", "arrival",
+      ["cons",
+        ["e-var","flow"],
+        ["cons",
+          ["e-node","cons",["cons",["e-var","edge"],["cons",["e-var","edges"],"nil"]]],
+          ["cons",["e-var","hit"],"nil"]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause","meet",["cons",["p-lit","dead"],["cons",["p-var","flow"],"nil"]],["e-var","flow"]],
+["cons",
+  ["clause","meet",["cons",["p-var","flow"],["cons",["p-lit","dead"],"nil"]],["e-var","flow"]],
+["cons",
+  ["clause", "meet",
+    ["cons",
+      ["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],
+      ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","ys"],"nil"]]],"nil"]
+    ],
+    ["e-node", "reachable",
+      ["cons",
+        ["e-var","stack"],
+        ["cons",["e-call","intersection",["cons",["e-var","slots"],["cons",["e-var","ys"],"nil"]]],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause","intersection",["cons",["p-lit","nil"],["cons",["p-var","ys"],"nil"]],["e-lit","nil"]],
+["cons",
+  ["clause", "intersection",
+    ["cons",
+      ["p-node","cons",["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],
+      ["cons",["p-var","ys"],"nil"]
+    ],
+    ["e-call", "retain",
+      ["cons",
+        ["e-call","member",["cons",["e-var","x"],["cons",["e-var","ys"],"nil"]]],
+        ["cons",
+          ["e-var","x"],
+          ["cons",["e-call","intersection",["cons",["e-var","xs"],["cons",["e-var","ys"],"nil"]]],"nil"]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "retain",
+    ["cons",["p-lit","yes"],["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],
+    ["e-node","cons",["cons",["e-var","x"],["cons",["e-var","xs"],"nil"]]]
+  ],
+["cons",
+  ["clause", "retain",
+    ["cons",["p-lit","no"],["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],
+    ["e-var","xs"]
+  ],
+["cons",
+  ["clause","member",["cons",["p-var","x"],["cons",["p-lit","nil"],"nil"]],["e-lit","no"]],
+["cons",
+  ["clause", "member",
+    ["cons",
+      ["p-var","x"],
+      ["cons",["p-node","cons",["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],"nil"]
+    ],
+    ["e-lit","yes"]
+  ],
+["cons",
+  ["clause", "member",
+    ["cons",
+      ["p-var","x"],
+      ["cons",["p-node","cons",["cons",["p-var","y"],["cons",["p-var","ys"],"nil"]]],"nil"]
+    ],
+    ["e-call","member",["cons",["e-var","x"],["cons",["e-var","ys"],"nil"]]]
+  ],
+["cons",
+  ["clause", "insert",
+    ["cons",["p-lit","yes"],["cons",["p-var","a"],["cons",["p-var","slots"],"nil"]]],
+    ["e-var","slots"]
+  ],
+["cons",
+  ["clause", "insert",
+    ["cons",["p-lit","no"],["cons",["p-var","a"],["cons",["p-var","slots"],"nil"]]],
+    ["e-node","cons",["cons",["e-var","a"],["cons",["e-var","slots"],"nil"]]]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",["p-var","action"],["cons",["p-var","a"],["cons",["p-lit","dead"],"nil"]]],
+    ["e-lit","dead"]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","resume"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node","reachable",["cons",["e-var","stack"],["cons",["e-var","slots"],"nil"]]]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","read"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-call", "allow",
+      ["cons",
+        ["e-call","member",["cons",["e-var","a"],["cons",["e-var","slots"],"nil"]]],
+        ["cons",
+          ["e-node", "reachable",
+            ["cons",
+              ["e-node","cons",["cons",["e-lit","value"],["cons",["e-var","stack"],"nil"]]],
+              ["cons",["e-var","slots"],"nil"]
+            ]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","write"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "reachable",
+      ["cons",
+        ["e-call", "pop-values",
+          ["cons",["e-node","hi",["cons",["e-lit","z"],"nil"]],["cons",["e-var","stack"],"nil"]]
+        ],
+        ["cons",
+          ["e-call", "insert",
+            ["cons",
+              ["e-call","member",["cons",["e-var","a"],["cons",["e-var","slots"],"nil"]]],
+              ["cons",["e-var","a"],["cons",["e-var","slots"],"nil"]]
+            ]
+          ],
+          "nil"
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","push"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "reachable",
+      ["cons",
+        ["e-node","cons",["cons",["e-lit","value"],["cons",["e-var","stack"],"nil"]]],
+        ["cons",["e-var","slots"],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","global"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "reachable",
+      ["cons",
+        ["e-node", "cons",
+          ["cons",
+            ["e-node","callable",["cons",["e-var","a"],"nil"]],
+            ["cons",["e-node","cons",["cons",["e-lit","null"],["cons",["e-var","stack"],"nil"]]],"nil"]
+          ]
+        ],
+        ["cons",["e-var","slots"],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","replace"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "reachable",
+      ["cons",
+        ["e-node", "cons",
+          ["cons",
+            ["e-lit","value"],
+            ["cons",
+              ["e-call","pop-values",["cons",["e-var","a"],["cons",["e-var","stack"],"nil"]]],
+              "nil"
+            ]
+          ]
+        ],
+        ["cons",["e-var","slots"],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","branch"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "reachable",
+      ["cons",
+        ["e-call", "pop-values",
+          ["cons",["e-node","hi",["cons",["e-lit","z"],"nil"]],["cons",["e-var","stack"],"nil"]]
+        ],
+        ["cons",["e-var","slots"],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","return"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",
+          ["p-node", "reachable",
+            ["cons",
+              ["p-node","cons",["cons",["p-lit","value"],["cons",["p-lit","nil"],"nil"]]],
+              ["cons",["p-var","slots"],"nil"]
+            ]
+          ],
+          "nil"
+        ]
+      ]
+    ],
+    ["e-lit","dead"]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","check-call"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-call", "call-check",
+      ["cons",
+        ["e-var","a"],
+        ["cons",
+          ["e-call","pop-values",["cons",["e-var","a"],["cons",["e-var","stack"],"nil"]]],
+          ["cons",
+            ["e-node","reachable",["cons",["e-var","stack"],["cons",["e-var","slots"],"nil"]]],
+            "nil"
+          ]
+        ]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "call-check",
+    ["cons",
+      ["p-var","a"],
+      ["cons",
+        ["p-node", "cons",
+          ["cons",
+            ["p-node","callable",["cons",["p-var","a"],"nil"]],
+            ["cons",["p-node","cons",["cons",["p-lit","null"],["cons",["p-var","tail"],"nil"]]],"nil"]
+          ]
+        ],
+        ["cons",["p-var","flow"],"nil"]
+      ]
+    ],
+    ["e-var","flow"]
+  ],
+["cons",
+  ["clause", "update",
+    ["cons",
+      ["p-lit","call"],
+      ["cons",
+        ["p-var","a"],
+        ["cons",["p-node","reachable",["cons",["p-var","stack"],["cons",["p-var","slots"],"nil"]]],"nil"]
+      ]
+    ],
+    ["e-node", "reachable",
+      ["cons",
+        ["e-node", "cons",
+          ["cons",
+            ["e-lit","value"],
+            ["cons",
+              ["e-call", "call-drop",
+                ["cons",
+                  ["e-var","a"],
+                  ["cons",
+                    ["e-call","pop-values",["cons",["e-var","a"],["cons",["e-var","stack"],"nil"]]],
+                    "nil"
+                  ]
+                ]
+              ],
+              "nil"
+            ]
+          ]
+        ],
+        ["cons",["e-var","slots"],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "call-drop",
+    ["cons",
+      ["p-var","a"],
+      ["cons",
+        ["p-node", "cons",
+          ["cons",
+            ["p-node","callable",["cons",["p-var","a"],"nil"]],
+            ["cons",["p-node","cons",["cons",["p-lit","null"],["cons",["p-var","tail"],"nil"]]],"nil"]
+          ]
+        ],
+        "nil"
+      ]
+    ],
+    ["e-var","tail"]
+  ],
+["cons",
+  ["clause","pop-values",["cons",["p-lit","z"],["cons",["p-var","stack"],"nil"]],["e-var","stack"]],
+["cons",
+  ["clause", "pop-values",
+    ["cons",
+      ["p-var","a"],
+      ["cons",["p-node","cons",["cons",["p-lit","value"],["cons",["p-var","stack"],"nil"]]],"nil"]
+    ],
+    ["e-call", "pop-values",
+      ["cons",["e-call","dec",["cons",["e-var","a"],"nil"]],["cons",["e-var","stack"],"nil"]]
+    ]
+  ],
+["cons",
+  ["clause","length",["cons",["p-lit","nil"],["cons",["p-var","a"],"nil"]],["e-var","a"]],
+["cons",
+  ["clause", "length",
+    ["cons",
+      ["p-node","cons",["cons",["p-var","x"],["cons",["p-var","xs"],"nil"]]],
+      ["cons",["p-var","a"],"nil"]
+    ],
+    ["e-call", "length",
+      ["cons",["e-var","xs"],["cons",["e-call","inc",["cons",["e-var","a"],"nil"]],"nil"]]
+    ]
+  ],
+["cons",
+  ["clause","inc",["cons",["p-lit","z"],"nil"],["e-node","hi",["cons",["e-lit","z"],"nil"]]],
+["cons",
+  ["clause", "inc",
+    ["cons",["p-node","lo",["cons",["p-var","a"],"nil"]],"nil"],
+    ["e-node","hi",["cons",["e-var","a"],"nil"]]
+  ],
+["cons",
+  ["clause", "inc",
+    ["cons",["p-node","hi",["cons",["p-var","a"],"nil"]],"nil"],
+    ["e-node","lo",["cons",["e-call","inc",["cons",["e-var","a"],"nil"]],"nil"]]
+  ],
+["cons",
+  ["clause","dec",["cons",["p-node","hi",["cons",["p-lit","z"],"nil"]],"nil"],["e-lit","z"]],
+["cons",
+  ["clause", "dec",
+    ["cons",["p-node","hi",["cons",["p-var","a"],"nil"]],"nil"],
+    ["e-node","lo",["cons",["e-var","a"],"nil"]]
+  ],
+["cons",
+  ["clause", "dec",
+    ["cons",["p-node","lo",["cons",["p-var","a"],"nil"]],"nil"],
+    ["e-node","hi",["cons",["e-call","dec",["cons",["e-var","a"],"nil"]],"nil"]]
+  ],
+["cons",
+  ["clause","plus",["cons",["p-lit","z"],["cons",["p-var","b"],"nil"]],["e-var","b"]],
+["cons",
+  ["clause","plus",["cons",["p-var","a"],["cons",["p-lit","z"],"nil"]],["e-var","a"]],
+["cons",
+  ["clause", "plus",
+    ["cons",
+      ["p-node","lo",["cons",["p-var","a"],"nil"]],
+      ["cons",["p-node","lo",["cons",["p-var","b"],"nil"]],"nil"]
+    ],
+    ["e-node","lo",["cons",["e-call","plus",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]],"nil"]]
+  ],
+["cons",
+  ["clause", "plus",
+    ["cons",
+      ["p-node","lo",["cons",["p-var","a"],"nil"]],
+      ["cons",["p-node","hi",["cons",["p-var","b"],"nil"]],"nil"]
+    ],
+    ["e-node","hi",["cons",["e-call","plus",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]],"nil"]]
+  ],
+["cons",
+  ["clause", "plus",
+    ["cons",
+      ["p-node","hi",["cons",["p-var","a"],"nil"]],
+      ["cons",["p-node","lo",["cons",["p-var","b"],"nil"]],"nil"]
+    ],
+    ["e-node","hi",["cons",["e-call","plus",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]],"nil"]]
+  ],
+["cons",
+  ["clause", "plus",
+    ["cons",
+      ["p-node","hi",["cons",["p-var","a"],"nil"]],
+      ["cons",["p-node","hi",["cons",["p-var","b"],"nil"]],"nil"]
+    ],
+    ["e-node", "lo",
+      ["cons",
+        ["e-call", "inc",
+          ["cons",["e-call","plus",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]],"nil"]
+        ],
+        "nil"
+      ]
+    ]
+  ],
+["cons",
+  ["clause","compare",["cons",["p-lit","z"],["cons",["p-lit","z"],"nil"]],["e-lit","eq"]],
+["cons",
+  ["clause","compare",["cons",["p-lit","z"],["cons",["p-var","b"],"nil"]],["e-lit","lt"]],
+["cons",
+  ["clause","compare",["cons",["p-var","a"],["cons",["p-lit","z"],"nil"]],["e-lit","gt"]],
+["cons",
+  ["clause", "compare",
+    ["cons",
+      ["p-node","lo",["cons",["p-var","a"],"nil"]],
+      ["cons",["p-node","lo",["cons",["p-var","b"],"nil"]],"nil"]
+    ],
+    ["e-call","compare",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]]
+  ],
+["cons",
+  ["clause", "compare",
+    ["cons",
+      ["p-node","hi",["cons",["p-var","a"],"nil"]],
+      ["cons",["p-node","hi",["cons",["p-var","b"],"nil"]],"nil"]
+    ],
+    ["e-call","compare",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]]
+  ],
+["cons",
+  ["clause", "compare",
+    ["cons",
+      ["p-node","lo",["cons",["p-var","a"],"nil"]],
+      ["cons",["p-node","hi",["cons",["p-var","b"],"nil"]],"nil"]
+    ],
+    ["e-call", "tie",
+      ["cons",
+        ["e-call","compare",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]],
+        ["cons",["e-lit","lt"],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause", "compare",
+    ["cons",
+      ["p-node","hi",["cons",["p-var","a"],"nil"]],
+      ["cons",["p-node","lo",["cons",["p-var","b"],"nil"]],"nil"]
+    ],
+    ["e-call", "tie",
+      ["cons",
+        ["e-call","compare",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]],
+        ["cons",["e-lit","gt"],"nil"]
+      ]
+    ]
+  ],
+["cons",
+  ["clause","tie",["cons",["p-lit","eq"],["cons",["p-var","b"],"nil"]],["e-var","b"]],
+["cons",
+  ["clause","tie",["cons",["p-var","a"],["cons",["p-var","b"],"nil"]],["e-var","a"]],
+["cons",
+  ["clause", "below",
+    ["cons",["p-var","a"],["cons",["p-var","b"],"nil"]],
+    ["e-call", "strict",
+      ["cons",["e-call","compare",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]],"nil"]
+    ]
+  ],
+["cons",
+  ["clause","strict",["cons",["p-lit","lt"],"nil"],["e-lit","yes"]],
+["cons",
+  ["clause","strict",["cons",["p-var","a"],"nil"],["e-lit","no"]],
+["cons",
+  ["clause", "at-most",
+    ["cons",["p-var","a"],["cons",["p-var","b"],"nil"]],
+    ["e-call", "inclusive",
+      ["cons",["e-call","compare",["cons",["e-var","a"],["cons",["e-var","b"],"nil"]]],"nil"]
+    ]
+  ],
+["cons",
+  ["clause","inclusive",["cons",["p-lit","gt"],"nil"],["e-lit","no"]],
+["cons",
+  ["clause","inclusive",["cons",["p-var","a"],"nil"],["e-lit","yes"]],
+"nil"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]

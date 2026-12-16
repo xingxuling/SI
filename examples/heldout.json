@@ -1,0 +1,12 @@
+{
+  "arithmetic": [[0,4],[2,3],[4,2],[3,0]],
+  "synthesis": [["X","Y"],[["N","R","M"],"R"],["same","same"],[["token"],["w","M"]]],
+  "assembler": ["heldout-assembler-shape", ["sample", ["inner", "value"]]],
+  "domains": {
+    "physics-model": ["initial","moving","rest"],
+    "chemistry-model": ["pool-a","pool-b","pool-c"],
+    "geometry": ["vertex-a","vertex-b","vertex-c"],
+    "subject-model": ["intent","chosen","closed"],
+    "virtual-world": ["spawn","bridge","exit"]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "contractOn": ["a", "b", "c", "d"],
+  "heldout": [
+    {"vertices": ["k", "q", "s", "u"], "prior": [0, 1, 1, -1], "now": [2, -2, 1, 0], "steps": 4},
+    {"vertices": ["v", "w", "x", "y", "z0"], "prior": [-1, 0, 1, 0, 2], "now": [0, 1, -2, 2, 0], "steps": 4}
+  ]
+}

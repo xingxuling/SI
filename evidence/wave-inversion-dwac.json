@@ -1,0 +1,200 @@
+{
+  "cycle": {
+    "cycles": [
+      {
+        "decision": {
+          "cycle_id": "NSC-d382d938664b1e396604",
+          "mode": "DEEP_DEVELOPMENT",
+          "portfolio": [
+            {
+              "autonomy_gain": 0.86,
+              "candidate_id": "SI-DEEP_DEVELOPMENT",
+              "domain": "language",
+              "evidence": [
+                "acceptance.json"
+              ],
+              "evidence_gain": 0.9,
+              "expected_goal_gain": 0.98,
+              "externally_blocked": false,
+              "implementation_cost": 0.24,
+              "metadata": {},
+              "problem": "Recover graph, boundary and wave propagation and regenerate a minimum SI mechanism",
+              "regression_risk": 0.16,
+              "reuse_gain": 0.9,
+              "score": 0.8036
+            }
+          ],
+          "portfolio_score_floor": 0.578592,
+          "portfolio_size": 1,
+          "protocol": "dwac.north-star-self-development.v0.1",
+          "ranked_candidates": [
+            {
+              "autonomy_gain": 0.86,
+              "candidate_id": "SI-DEEP_DEVELOPMENT",
+              "domain": "language",
+              "evidence": [
+                "acceptance.json"
+              ],
+              "evidence_gain": 0.9,
+              "expected_goal_gain": 0.98,
+              "externally_blocked": false,
+              "implementation_cost": 0.24,
+              "metadata": {},
+              "problem": "Recover graph, boundary and wave propagation and regenerate a minimum SI mechanism",
+              "regression_risk": 0.16,
+              "reuse_gain": 0.9,
+              "score": 0.8036
+            }
+          ],
+          "reason": "one high-centrality bottleneck dominates expected North Star gain; deepen it before recompiling globally",
+          "selected": {
+            "autonomy_gain": 0.86,
+            "candidate_id": "SI-DEEP_DEVELOPMENT",
+            "domain": "language",
+            "evidence": [
+              "acceptance.json"
+            ],
+            "evidence_gain": 0.9,
+            "expected_goal_gain": 0.98,
+            "externally_blocked": false,
+            "implementation_cost": 0.24,
+            "metadata": {},
+            "problem": "Recover graph, boundary and wave propagation and regenerate a minimum SI mechanism",
+            "regression_risk": 0.16,
+            "reuse_gain": 0.9,
+            "score": 0.8036
+          },
+          "sovereignty_gate": "AUTONOMOUS"
+        },
+        "evidence": [
+          "evidence/acceptance.json#72a3dad66cf305751a1fa7d8922420d7f5bf7928503f0308ff5c845f3f7b0cc4",
+          "evidence/acceptance.json#72a3dad66cf305751a1fa7d8922420d7f5bf7928503f0308ff5c845f3f7b0cc4",
+          "portfolio-closed:SI-DEEP_DEVELOPMENT",
+          "evidence/acceptance.json#72a3dad66cf305751a1fa7d8922420d7f5bf7928503f0308ff5c845f3f7b0cc4",
+          "evidence/acceptance.json#72a3dad66cf305751a1fa7d8922420d7f5bf7928503f0308ff5c845f3f7b0cc4"
+        ],
+        "north_star": {
+          "goal": "Recover graph, boundary and wave propagation and regenerate a minimum SI mechanism",
+          "invariants": [
+            "truthfulness-over-appearance",
+            "evidence-and-provenance-preserved",
+            "rollbackable-self-modification",
+            "open-morphology",
+            "external-high-impact-actions-require-approval"
+          ],
+          "metrics": [
+            "goal_closure_rate",
+            "external_blocker_resolution_rate",
+            "first_pass_success_rate",
+            "reality_validation_rate",
+            "repair_convergence_speed",
+            "asset_reuse_rate",
+            "human_interventions_per_goal",
+            "false_completion_rate",
+            "portfolio_items_per_cycle",
+            "autonomous_work_items_closed",
+            "mode_alternation_count",
+            "value_exhaustion_stop_rate"
+          ]
+        },
+        "protocol": "dwac.north-star-self-development.v0.1",
+        "reality_validated": true,
+        "state": "CLOSED",
+        "transitions": []
+      }
+    ],
+    "protocol": "dwac.north-star-self-development.v0.1",
+    "status": "BOUNDED_COMPLETE",
+    "stop_reason": "MAX_CYCLES_REACHED"
+  },
+  "executionBoundary": "Native independent DWAC scheduled and verified the local replay",
+  "independentDWAC": {
+    "moduleSha256": {
+      "four_mode_router": "2b721815111508f03ae8df4a02e54dfc95852371997cfde1de08e08b3cfa709b",
+      "north_star_self_development": "ee5690c63b5c1399f9e6487d2b8acffb5b9aa4650a44562725b7346e678ae6c3"
+    },
+    "routes": {
+      "DEEP_DEVELOPMENT": {
+        "decision": {
+          "mode": "DEEP_DEVELOPMENT",
+          "reason": "one evidence-rich central bottleneck dominates; deepen before recompiling globally",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.8665,
+            "NORTH_STAR": 0.735,
+            "NORTH_STAR_BURST": 0.52,
+            "WHOLE_ARTIFACT": 0.177
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 1,
+          "bottleneck_centrality": 0.97,
+          "breadth": 0.38,
+          "direction_stability": 0.7,
+          "evidence_density": 0.8,
+          "urgency": 0.25
+        }
+      },
+      "NORTH_STAR": {
+        "decision": {
+          "mode": "NORTH_STAR",
+          "reason": "direction is stable and the next move should maximize north-star gain without burst throughput",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.4635,
+            "NORTH_STAR": 0.874,
+            "NORTH_STAR_BURST": 0.19005,
+            "WHOLE_ARTIFACT": 0.2525
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 1,
+          "bottleneck_centrality": 0.3,
+          "breadth": 0.25,
+          "direction_stability": 0.98,
+          "evidence_density": 0.62,
+          "urgency": 0.1
+        }
+      },
+      "NORTH_STAR_BURST": {
+        "decision": {
+          "mode": "NORTH_STAR_BURST",
+          "reason": "stable direction plus a dense adjacent portfolio justifies bounded high-throughput closure",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.6875,
+            "NORTH_STAR": 0.7975,
+            "NORTH_STAR_BURST": 0.8875,
+            "WHOLE_ARTIFACT": 0.304
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 8,
+          "bottleneck_centrality": 0.65,
+          "breadth": 0.52,
+          "direction_stability": 0.95,
+          "evidence_density": 0.86,
+          "urgency": 0.7
+        }
+      },
+      "WHOLE_ARTIFACT": {
+        "decision": {
+          "mode": "WHOLE_ARTIFACT",
+          "reason": "broad coupled artifact pressure dominates; compile the system graph first",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.651,
+            "NORTH_STAR": 0.4075,
+            "NORTH_STAR_BURST": 0.2825,
+            "WHOLE_ARTIFACT": 0.817
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 3,
+          "artifact_pressure": 0.94,
+          "bottleneck_centrality": 0.72,
+          "breadth": 0.96,
+          "evidence_density": 0.83
+        }
+      }
+    }
+  },
+  "mode": "DEEP_DEVELOPMENT",
+  "status": "PASS_BOUNDED"
+}

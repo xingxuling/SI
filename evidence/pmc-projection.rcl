@@ -1,0 +1,6 @@
+reality SIPMC {
+  reckon pmc_result0(p0 : Text) -> Text = choose((p0 == "ready"), "closed", "open")
+  facet si.ready : Text = pmc_result0("ready")
+  facet si.idle : Text = pmc_result0("idle")
+  facet si.other : Text = pmc_result0("other")
+}

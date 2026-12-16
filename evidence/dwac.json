@@ -1,0 +1,725 @@
+{
+  "executionBoundary": "Native controllers scheduled and validated local Codex-authored callbacks",
+  "implementationCycles": {
+    "DEEP_DEVELOPMENT": {
+      "cycles": [
+        {
+          "decision": {
+            "cycle_id": "NSC-20bfc544f736b4e90ac5",
+            "mode": "DEEP_DEVELOPMENT",
+            "portfolio": [
+              {
+                "autonomy_gain": 0.86,
+                "candidate_id": "SI-DEEP_DEVELOPMENT",
+                "domain": "language",
+                "evidence": [
+                  "acceptance.json"
+                ],
+                "evidence_gain": 0.9,
+                "expected_goal_gain": 0.98,
+                "externally_blocked": false,
+                "implementation_cost": 0.24,
+                "metadata": {},
+                "problem": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+                "regression_risk": 0.16,
+                "reuse_gain": 0.9,
+                "score": 0.8036
+              }
+            ],
+            "portfolio_score_floor": 0.578592,
+            "portfolio_size": 1,
+            "protocol": "dwac.north-star-self-development.v0.1",
+            "ranked_candidates": [
+              {
+                "autonomy_gain": 0.86,
+                "candidate_id": "SI-DEEP_DEVELOPMENT",
+                "domain": "language",
+                "evidence": [
+                  "acceptance.json"
+                ],
+                "evidence_gain": 0.9,
+                "expected_goal_gain": 0.98,
+                "externally_blocked": false,
+                "implementation_cost": 0.24,
+                "metadata": {},
+                "problem": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+                "regression_risk": 0.16,
+                "reuse_gain": 0.9,
+                "score": 0.8036
+              }
+            ],
+            "reason": "one high-centrality bottleneck dominates expected North Star gain; deepen it before recompiling globally",
+            "selected": {
+              "autonomy_gain": 0.86,
+              "candidate_id": "SI-DEEP_DEVELOPMENT",
+              "domain": "language",
+              "evidence": [
+                "acceptance.json"
+              ],
+              "evidence_gain": 0.9,
+              "expected_goal_gain": 0.98,
+              "externally_blocked": false,
+              "implementation_cost": 0.24,
+              "metadata": {},
+              "problem": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+              "regression_risk": 0.16,
+              "reuse_gain": 0.9,
+              "score": 0.8036
+            },
+            "sovereignty_gate": "AUTONOMOUS"
+          },
+          "evidence": [
+            "evidence/acceptance.json#76874d40a2bfd7930574e0d2218d2c4be93b0584585acbbf397dc4254ec56a8f",
+            "evidence/acceptance.json#76874d40a2bfd7930574e0d2218d2c4be93b0584585acbbf397dc4254ec56a8f",
+            "portfolio-closed:SI-DEEP_DEVELOPMENT",
+            "evidence/acceptance.json#76874d40a2bfd7930574e0d2218d2c4be93b0584585acbbf397dc4254ec56a8f",
+            "evidence/acceptance.json#76874d40a2bfd7930574e0d2218d2c4be93b0584585acbbf397dc4254ec56a8f"
+          ],
+          "north_star": {
+            "goal": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+            "invariants": [
+              "truthfulness-over-appearance",
+              "evidence-and-provenance-preserved",
+              "rollbackable-self-modification",
+              "open-morphology",
+              "external-high-impact-actions-require-approval"
+            ],
+            "metrics": [
+              "goal_closure_rate",
+              "external_blocker_resolution_rate",
+              "first_pass_success_rate",
+              "reality_validation_rate",
+              "repair_convergence_speed",
+              "asset_reuse_rate",
+              "human_interventions_per_goal",
+              "false_completion_rate",
+              "portfolio_items_per_cycle",
+              "autonomous_work_items_closed",
+              "mode_alternation_count",
+              "value_exhaustion_stop_rate"
+            ]
+          },
+          "protocol": "dwac.north-star-self-development.v0.1",
+          "reality_validated": true,
+          "state": "CLOSED",
+          "transitions": []
+        }
+      ],
+      "protocol": "dwac.north-star-self-development.v0.1",
+      "status": "BOUNDED_COMPLETE",
+      "stop_reason": "MAX_CYCLES_REACHED"
+    },
+    "WHOLE_ARTIFACT": {
+      "cycles": [
+        {
+          "decision": {
+            "cycle_id": "NSC-4ad1e71b478e53a8df63",
+            "mode": "WHOLE_ARTIFACT",
+            "portfolio": [
+              {
+                "autonomy_gain": 0.86,
+                "candidate_id": "SI-language",
+                "domain": "language",
+                "evidence": [
+                  "cli-smoke.json"
+                ],
+                "evidence_gain": 0.9,
+                "expected_goal_gain": 0.98,
+                "externally_blocked": false,
+                "implementation_cost": 0.24,
+                "metadata": {},
+                "problem": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+                "regression_risk": 0.16,
+                "reuse_gain": 0.9,
+                "score": 0.8036
+              }
+            ],
+            "portfolio_score_floor": 0.578592,
+            "portfolio_size": 1,
+            "protocol": "dwac.north-star-self-development.v0.1",
+            "ranked_candidates": [
+              {
+                "autonomy_gain": 0.86,
+                "candidate_id": "SI-language",
+                "domain": "language",
+                "evidence": [
+                  "cli-smoke.json"
+                ],
+                "evidence_gain": 0.9,
+                "expected_goal_gain": 0.98,
+                "externally_blocked": false,
+                "implementation_cost": 0.24,
+                "metadata": {},
+                "problem": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+                "regression_risk": 0.16,
+                "reuse_gain": 0.9,
+                "score": 0.8036
+              },
+              {
+                "autonomy_gain": 0.86,
+                "candidate_id": "SI-interaction",
+                "domain": "interaction",
+                "evidence": [
+                  "cli-smoke.json"
+                ],
+                "evidence_gain": 0.9,
+                "expected_goal_gain": 0.98,
+                "externally_blocked": false,
+                "implementation_cost": 0.24,
+                "metadata": {},
+                "problem": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+                "regression_risk": 0.16,
+                "reuse_gain": 0.9,
+                "score": 0.8036
+              },
+              {
+                "autonomy_gain": 0.86,
+                "candidate_id": "SI-packaging",
+                "domain": "packaging",
+                "evidence": [
+                  "cli-smoke.json"
+                ],
+                "evidence_gain": 0.9,
+                "expected_goal_gain": 0.98,
+                "externally_blocked": false,
+                "implementation_cost": 0.24,
+                "metadata": {},
+                "problem": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+                "regression_risk": 0.16,
+                "reuse_gain": 0.9,
+                "score": 0.8036
+              }
+            ],
+            "reason": "multiple high-pressure domains remain coupled; expand the system graph before local optimization",
+            "selected": {
+              "autonomy_gain": 0.86,
+              "candidate_id": "SI-language",
+              "domain": "language",
+              "evidence": [
+                "cli-smoke.json"
+              ],
+              "evidence_gain": 0.9,
+              "expected_goal_gain": 0.98,
+              "externally_blocked": false,
+              "implementation_cost": 0.24,
+              "metadata": {},
+              "problem": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+              "regression_risk": 0.16,
+              "reuse_gain": 0.9,
+              "score": 0.8036
+            },
+            "sovereignty_gate": "AUTONOMOUS"
+          },
+          "evidence": [
+            "evidence/cli-smoke.json#6d9f7f47b7514a0826a466f1cfd1cf3d36ac011d5468dd737533ecfb3fd5923a",
+            "evidence/cli-smoke.json#6d9f7f47b7514a0826a466f1cfd1cf3d36ac011d5468dd737533ecfb3fd5923a",
+            "portfolio-closed:SI-language",
+            "evidence/cli-smoke.json#6d9f7f47b7514a0826a466f1cfd1cf3d36ac011d5468dd737533ecfb3fd5923a",
+            "evidence/cli-smoke.json#6d9f7f47b7514a0826a466f1cfd1cf3d36ac011d5468dd737533ecfb3fd5923a"
+          ],
+          "north_star": {
+            "goal": "Unify exact linear algebra, graph, periodic string and minimum equations on the SI cycle",
+            "invariants": [
+              "truthfulness-over-appearance",
+              "evidence-and-provenance-preserved",
+              "rollbackable-self-modification",
+              "open-morphology",
+              "external-high-impact-actions-require-approval"
+            ],
+            "metrics": [
+              "goal_closure_rate",
+              "external_blocker_resolution_rate",
+              "first_pass_success_rate",
+              "reality_validation_rate",
+              "repair_convergence_speed",
+              "asset_reuse_rate",
+              "human_interventions_per_goal",
+              "false_completion_rate",
+              "portfolio_items_per_cycle",
+              "autonomous_work_items_closed",
+              "mode_alternation_count",
+              "value_exhaustion_stop_rate"
+            ]
+          },
+          "protocol": "dwac.north-star-self-development.v0.1",
+          "reality_validated": true,
+          "state": "CLOSED",
+          "transitions": []
+        }
+      ],
+      "protocol": "dwac.north-star-self-development.v0.1",
+      "status": "BOUNDED_COMPLETE",
+      "stop_reason": "MAX_CYCLES_REACHED"
+    }
+  },
+  "independentDWAC": {
+    "moduleSha256": {
+      "four_mode_router": "2b721815111508f03ae8df4a02e54dfc95852371997cfde1de08e08b3cfa709b",
+      "north_star_self_development": "ee5690c63b5c1399f9e6487d2b8acffb5b9aa4650a44562725b7346e678ae6c3"
+    },
+    "routes": {
+      "DEEP_DEVELOPMENT": {
+        "decision": {
+          "mode": "DEEP_DEVELOPMENT",
+          "reason": "one evidence-rich central bottleneck dominates; deepen before recompiling globally",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.8665,
+            "NORTH_STAR": 0.735,
+            "NORTH_STAR_BURST": 0.52,
+            "WHOLE_ARTIFACT": 0.177
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 1,
+          "bottleneck_centrality": 0.97,
+          "breadth": 0.38,
+          "direction_stability": 0.7,
+          "evidence_density": 0.8,
+          "urgency": 0.25
+        }
+      },
+      "NORTH_STAR": {
+        "decision": {
+          "mode": "NORTH_STAR",
+          "reason": "direction is stable and the next move should maximize north-star gain without burst throughput",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.4635,
+            "NORTH_STAR": 0.874,
+            "NORTH_STAR_BURST": 0.19005,
+            "WHOLE_ARTIFACT": 0.2525
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 1,
+          "bottleneck_centrality": 0.3,
+          "breadth": 0.25,
+          "direction_stability": 0.98,
+          "evidence_density": 0.62,
+          "urgency": 0.1
+        }
+      },
+      "NORTH_STAR_BURST": {
+        "decision": {
+          "mode": "NORTH_STAR_BURST",
+          "reason": "stable direction plus a dense adjacent portfolio justifies bounded high-throughput closure",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.6875,
+            "NORTH_STAR": 0.7975,
+            "NORTH_STAR_BURST": 0.8875,
+            "WHOLE_ARTIFACT": 0.304
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 8,
+          "bottleneck_centrality": 0.65,
+          "breadth": 0.52,
+          "direction_stability": 0.95,
+          "evidence_density": 0.86,
+          "urgency": 0.7
+        }
+      },
+      "WHOLE_ARTIFACT": {
+        "decision": {
+          "mode": "WHOLE_ARTIFACT",
+          "reason": "broad coupled artifact pressure dominates; compile the system graph first",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.651,
+            "NORTH_STAR": 0.4075,
+            "NORTH_STAR_BURST": 0.2825,
+            "WHOLE_ARTIFACT": 0.817
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 3,
+          "artifact_pressure": 0.94,
+          "bottleneck_centrality": 0.72,
+          "breadth": 0.96,
+          "evidence_density": 0.83
+        }
+      }
+    }
+  },
+  "portfolios": {
+    "NORTH_STAR": {
+      "cycle_id": "NSC-d0e507fa8b0039ab88e6",
+      "mode": "WHOLE_ARTIFACT",
+      "portfolio": [
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-language",
+          "domain": "language",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-language",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        }
+      ],
+      "portfolio_score_floor": 0.587664,
+      "portfolio_size": 1,
+      "protocol": "dwac.north-star-self-development.v0.1",
+      "ranked_candidates": [
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-language",
+          "domain": "language",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-language",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-inverse",
+          "domain": "mathematics",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-inverse",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-machine",
+          "domain": "machine",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-machine",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-transfer",
+          "domain": "world",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-transfer",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-rebuild",
+          "domain": "compiler",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-rebuild",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        }
+      ],
+      "reason": "multiple high-pressure domains remain coupled; expand the system graph before local optimization",
+      "selected": {
+        "autonomy_gain": 0.88,
+        "candidate_id": "SI-language",
+        "domain": "language",
+        "evidence": [],
+        "evidence_gain": 0.91,
+        "expected_goal_gain": 0.98,
+        "externally_blocked": false,
+        "implementation_cost": 0.21,
+        "metadata": {},
+        "problem": "SI-language",
+        "regression_risk": 0.14,
+        "reuse_gain": 0.92,
+        "score": 0.8162
+      },
+      "sovereignty_gate": "AUTONOMOUS"
+    },
+    "NORTH_STAR_BURST": {
+      "cycle_id": "NSC-3bdc189bf8c894c9b718",
+      "mode": "WHOLE_ARTIFACT",
+      "portfolio": [
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-language",
+          "domain": "language",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-language",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-inverse",
+          "domain": "mathematics",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-inverse",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-machine",
+          "domain": "machine",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-machine",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-transfer",
+          "domain": "world",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-transfer",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-rebuild",
+          "domain": "compiler",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-rebuild",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        }
+      ],
+      "portfolio_score_floor": 0.587664,
+      "portfolio_size": 5,
+      "protocol": "dwac.north-star-self-development.v0.1",
+      "ranked_candidates": [
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-language",
+          "domain": "language",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-language",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-inverse",
+          "domain": "mathematics",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-inverse",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-machine",
+          "domain": "machine",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-machine",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-transfer",
+          "domain": "world",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-transfer",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        },
+        {
+          "autonomy_gain": 0.88,
+          "candidate_id": "SI-rebuild",
+          "domain": "compiler",
+          "evidence": [],
+          "evidence_gain": 0.91,
+          "expected_goal_gain": 0.98,
+          "externally_blocked": false,
+          "implementation_cost": 0.21,
+          "metadata": {},
+          "problem": "SI-rebuild",
+          "regression_risk": 0.14,
+          "reuse_gain": 0.92,
+          "score": 0.8162
+        }
+      ],
+      "reason": "multiple high-pressure domains remain coupled; expand the system graph before local optimization",
+      "selected": {
+        "autonomy_gain": 0.88,
+        "candidate_id": "SI-language",
+        "domain": "language",
+        "evidence": [],
+        "evidence_gain": 0.91,
+        "expected_goal_gain": 0.98,
+        "externally_blocked": false,
+        "implementation_cost": 0.21,
+        "metadata": {},
+        "problem": "SI-language",
+        "regression_risk": 0.14,
+        "reuse_gain": 0.92,
+        "score": 0.8162
+      },
+      "sovereignty_gate": "AUTONOMOUS"
+    }
+  },
+  "status": "PASS_BOUNDED",
+  "taox": {
+    "archiveSha256": "17369d5a2fea876df445a74ae1eb9b17c2de3882c5da5c9feba3d7a05955b066",
+    "routes": {
+      "DEEP_DEVELOPMENT": {
+        "decision": {
+          "mode": "DEEP_DEVELOPMENT",
+          "reason": "one evidence-rich central bottleneck dominates; deepen before recompiling globally",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.8665,
+            "NORTH_STAR": 0.735,
+            "NORTH_STAR_BURST": 0.52,
+            "WHOLE_ARTIFACT": 0.177
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 1,
+          "bottleneck_centrality": 0.97,
+          "breadth": 0.38,
+          "direction_stability": 0.7,
+          "evidence_density": 0.8,
+          "urgency": 0.25
+        }
+      },
+      "NORTH_STAR": {
+        "decision": {
+          "mode": "NORTH_STAR",
+          "reason": "direction is stable and the next move should maximize north-star gain without burst throughput",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.4635,
+            "NORTH_STAR": 0.874,
+            "NORTH_STAR_BURST": 0.19005,
+            "WHOLE_ARTIFACT": 0.2525
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 1,
+          "bottleneck_centrality": 0.3,
+          "breadth": 0.25,
+          "direction_stability": 0.98,
+          "evidence_density": 0.62,
+          "urgency": 0.1
+        }
+      },
+      "NORTH_STAR_BURST": {
+        "decision": {
+          "mode": "NORTH_STAR_BURST",
+          "reason": "stable direction plus a dense adjacent portfolio justifies bounded high-throughput closure",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.6875,
+            "NORTH_STAR": 0.7975,
+            "NORTH_STAR_BURST": 0.8875,
+            "WHOLE_ARTIFACT": 0.304
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 8,
+          "bottleneck_centrality": 0.65,
+          "breadth": 0.52,
+          "direction_stability": 0.95,
+          "evidence_density": 0.86,
+          "urgency": 0.7
+        }
+      },
+      "WHOLE_ARTIFACT": {
+        "decision": {
+          "mode": "WHOLE_ARTIFACT",
+          "reason": "broad coupled artifact pressure dominates; compile the system graph first",
+          "scores": {
+            "DEEP_DEVELOPMENT": 0.651,
+            "NORTH_STAR": 0.4075,
+            "NORTH_STAR_BURST": 0.2825,
+            "WHOLE_ARTIFACT": 0.817
+          }
+        },
+        "signals": {
+          "adjacent_work_count": 3,
+          "artifact_pressure": 0.94,
+          "bottleneck_centrality": 0.72,
+          "breadth": 0.96,
+          "evidence_density": 0.83
+        }
+      }
+    }
+  }
+}

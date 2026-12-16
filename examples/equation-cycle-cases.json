@@ -1,0 +1,10 @@
+{
+  "donors": [
+    ["carrier", [["root-a", "a"], ["root-b", "b"], ["root-t", "t"]], []],
+    ["process", [], [["root-a", "b"], ["root-b", "a"], ["root-t", "t"]]],
+    ["redundant", [["root-a", "a"]], []],
+    ["shortcut", [["shortcut-a", "a"]], [["shortcut-a", "b"]]]
+  ],
+  "observations": [["a", ["b"]], ["b", ["a"]]],
+  "heldout": [["t", ["t"]], ["missing", []]]
+}

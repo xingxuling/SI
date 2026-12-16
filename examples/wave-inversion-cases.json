@@ -1,0 +1,25 @@
+{
+  "vertices": ["a", "b", "c", "d"],
+  "cases": [
+    {
+      "id": "closed-ring",
+      "window": [[[0, 0, 0, 0], [1, 2, 4, 8], [12, 12, 3, 3]]],
+      "reference": {"order": ["a", "c", "b", "d"], "boundary": "periodic", "twiceCourantSquared": 2},
+      "replay": {"past": [0, 1, -1, 0], "now": [1, -1, 0, 1], "steps": 3}
+    },
+    {
+      "id": "free-path",
+      "window": [[[0, 0, 0, 0], [2, 4, 8, 16], [7, 14, 17, 22]]],
+      "reference": {"order": ["a", "c", "d", "b"], "boundary": "free-end", "twiceCourantSquared": 1},
+      "replay": {"past": [1, 0, -1, 0], "now": [0, -1, 1, 1], "steps": 3}
+    },
+    {
+      "id": "zero-path",
+      "window": [[[0, 0, 0, 0], [1, 2, 4, 8], [10, 1, 8, 5]]],
+      "reference": {"order": ["b", "a", "d", "c"], "boundary": "zero-end", "twiceCourantSquared": 2},
+      "replay": {"past": [0, -1, 1, 0], "now": [-1, 1, 1, 0], "steps": 3}
+    }
+  ],
+  "ambiguousWindow": [[[0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 1, 1]]],
+  "inconsistentWindow": [[[0, 0, 0, 0], [1, 0, 0, 0], [-2, -2, -2, -2]]]
+}
