@@ -1,0 +1,8 @@
+(module policy
+  ; A vote is a paired A13 state. Cancel opposing votes, default to batch.
+  (clause elect (nil $bs) batch)
+  (clause elect ((cons $f $fs) nil) full)
+  (clause elect ((cons $f $fs) (cons $b $bs)) (! elect $fs $bs))
+  (clause policy (nil) nil)
+  (clause policy ((cons (cell $fs $bs) $rows))
+    (cons (! elect $fs $bs) (! policy $rows))))

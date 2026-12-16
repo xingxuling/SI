@@ -16,6 +16,96 @@ python -B -m si run examples/demo.si --args-file examples/demo-args.json
 
 [示例程序](examples/demo.si) · [进入 REPL](#运行) · [融合机制](FUSION.md) · [实验边界](ENGINEERING.md)
 
+## A26 根据复用收益更新保留规则
+
+SI 在会话中按命中收益和无效淘汰调整 24 类结果的保护程度。五轮中，学习组的重复 P99 均高于关闭更新组。学习与回退已验证，未通过稳定提速验收，继续保留可选入口。
+
+[使用与复验](docs/TECHNICAL.md#a26-根据复用收益更新保留规则) · [主报告](evidence/online/a26/report.json) · [敏感性分析](evidence/online/a26/sensitivity.json) · [DWAC 回执](evidence/online/a26/dwac.json)
+
+## A25 压缩、保留、淘汰与重算
+
+SI 根据重算成本、大小和空间压力选择存储方式。六轮汇总的重复 P99 降至 70.30 毫秒，但仅一轮胜过 A24 压缩候选，未通过稳定性验收。同预算交叉对照显示压缩缩短了重复任务总时间，SI 评分未显示独立提速。A25 仍为可选实验。
+
+[使用与复验](docs/TECHNICAL.md#a25-压缩保留淘汰与重算) · [主报告](evidence/online/a25/report.json) · [敏感性分析](evidence/online/a25/sensitivity.json) · [DWAC 回执](evidence/online/a25/dwac.json)
+
+## A24 结果保留与淘汰
+
+SI 按重算成本、复用次数和计费空间决定去留。主实验结束时缓存对象明显缩小，进程峰值接近，重复 P99 未稳定降低。另一组任务的压缩候选在五组复杂重复请求中均降低 P99，尚待主集规格复验。保留 A23 路径。
+
+[使用与复验](docs/TECHNICAL.md#a24-结果保留与淘汰) · [主报告](evidence/online/a24/report.json) · [压缩对照](evidence/online/a24/storage.json) · [DWAC 回执](evidence/online/a24/dwac.json)
+
+## A23 多次调用与尾延迟
+
+同一装载环境内复用相同的 SI 子计算，保留原始预算。840 条多次调用热请求的 P99 从 64.11 降至 47.44 毫秒，5 个进程都改善。单看重复遍仅 3 个进程改善，冷启动总耗时增加 1.25%。保留可选入口。
+
+[使用与复验](docs/TECHNICAL.md#a23-多次调用与尾延迟) · [主报告](evidence/online/a23/report.json) · [DWAC 回执](evidence/online/a23/dwac.json)
+
+## A22 首次绑定与调用路径复用
+
+规划器和求值器各在首次调用时绑定一次，后续复用已验证的指令表。5 个独立进程的纯热总耗时和 P95 均下降，汇总分别下降 34.55% 和 34.77%。纯热 P99 仅 4 个进程改善，冷启动和短会话 P99 上升。保留可选入口。
+
+[使用与复验](docs/TECHNICAL.md#a22-首次绑定与调用路径复用) · [主报告](evidence/online/a22/report.json) · [DWAC 回执](evidence/online/a22/dwac.json)
+
+## A21 按需初始化 RL-E13
+
+复用 A20 工件，第一次执行才装载已核验的 E9 字节码。同一会话的规划器与求值器共用执行基座。100 对新进程中，首次响应累计耗时下降 65.23%，8 请求会话累计下降 61.44%。纯热请求未稳定提速，保留可选入口。
+
+[使用与复验](docs/TECHNICAL.md#a21-按需初始化-rl-e13) · [主报告](evidence/online/a21/report.json) · [DWAC 回执](evidence/online/a21/dwac.json)
+
+## A20 预生成工件与直接装载
+
+SI 可保存两份执行镜像和预生成规则，凭可信构建摘要直接装载。工件失效时回退 A19。100 对新进程计入一次生成后，首个响应累计耗时下降 70.06%，8 请求短会话累计下降 68.15%。从零生成只跑一次更慢，预热后 P99 未改善。保留可选入口。
+
+[使用与复验](docs/TECHNICAL.md#a20-预生成工件与直接装载) · [主报告](evidence/online/a20/report.json) · [DWAC 回执](evidence/online/a20/dwac.json)
+
+## A19 首次排名与冷启动
+
+首次排名现在可以直接使用 SI 预生成的比较规则。对比 A18，热运行总耗时下降 49.4%，P95 下降 44.4%，P99 下降 33.7%，三个独立进程均改善。每次新建进程时，100 次冷启动累计耗时增加 3.2%，未见整体提速。逐步决策、预算和续算核验通过，保留实验入口。
+
+[使用与复验](docs/TECHNICAL.md#a19-首次排名与冷启动) · [主报告](evidence/online/a19/report.json) · [DWAC 回执](evidence/online/a19/dwac.json)
+
+## A18 深入计算后的比较复用
+
+SI 预先生成有限排名规则。深入展开后，比较树自动复用输入未变的结果。177 个新状态中，相比 A17，总耗时下降 29.0%，P95 下降 38.2%，P99 下降 71.6%，三组进程均改善。关闭缓存后速度接近，缓存本身未显示稳定收益。逐步决策、逻辑预算和续算一致，保留实验入口。
+
+[使用与复验](docs/TECHNICAL.md#a18-深入计算后的比较复用) · [主报告](evidence/online/a18/report.json) · [DWAC 回执](evidence/online/a18/dwac.json)
+
+## A17 深入计算中的评分复用
+
+在 168 个新决策状态上，A17 相对 A16 总耗时降低 15.2%，P95 降低 26.9%，P99 降低 20.1%。三组进程各自的三项指标均改善。计时含复用判断、缓存与状态复制，镜像初始化另计。逐步决策、逻辑预算和跨进程续算一致。保留为实验入口。
+
+[使用与复验](docs/TECHNICAL.md#a17-深入计算中的评分复用) · [主报告](evidence/online/a17/report.json) · [DWAC 回执](evidence/online/a17/dwac.json)
+
+## A16 自适应分批与尾部延迟
+
+SI 根据备选动作和分组数量决定每批容纳多少个下界请求。204 个新状态中，相比固定 32，计入分批与调度后总耗时下降 1.2%，P95 上升 1.2%，合并样本 P99 下降 13.9%。三组进程中两组 P99 改善，未达稳定提速门槛。逐步决策和跨进程续算一致，保留为实验选项。
+
+[使用与复验](docs/TECHNICAL.md#a16-自适应分批与尾部延迟) · [主报告](evidence/online/a16/report.json) · [DWAC 回执](evidence/online/a16/dwac.json)
+
+## A15 按分支工作量选择
+
+SI 按实际分组产生的下界请求数选择计算路径。在 252 个新状态上，计入工作量估算和选择后，相对 A13 固定批量总耗时下降 8.9%，P95 下降 23.6%，P99 上升 30.8%。同样复用重复评分的固定批量对照也未被全面超过。逐步决策和续算一致，保留实验入口。
+
+[使用与验证](docs/TECHNICAL.md#a15-按分支工作量选择) · [主报告](evidence/online/a15/report.json) · [DWAC 回执](evidence/online/a15/dwac.json)
+
+## A14 自主选择与尾部延迟
+
+SI 根据历史胜负生成选择表，按当前预算和候选数选择计算路径。372 个新状态的逐步决策一致，2 个待定存档续算通过。计入选择开销后，自动版比固定批量版累计慢 8.1%，P95 更高，P99 略低。保留为实验选项，未改默认路径。
+
+[使用与验证](docs/TECHNICAL.md#a14-自主选择与尾部延迟) · [主报告](evidence/online/a14/report.json) · [DWAC 回执](evidence/online/a14/dwac.json)
+
+## A13 批量比较与计时
+
+同一批 177 个决策状态，SI 批量版四轮均快于 A11 完整重排，平均每轮从 5.07 秒降到 2.56 秒。每轮宿主调用从 2047 次降到 627 次。222 次分支展开和 6 份跨进程续算全部通过核验。逐个状态比较，114 个更快。当前作为可选实验路径保留。
+
+[技术手册](docs/TECHNICAL.md#a13-批量比较与计时) · [主报告](evidence/online/a13/report.json) · [追加对照](evidence/online/a13/control.json) · [DWAC 回执](evidence/online/a13/dwac.json)
+
+## A12 增量排名与续算
+
+SI 现在可以只更新受影响的动作。3,888 条轨迹的对照实验中，增量版与完整重排的选择和逆解一致，7 个存档续算通过。SI 内部计费减少约 46% 至 48%，本机实际运行仍较慢，保留为候选。
+
+[机制与复验](docs/TECHNICAL.md#a12-增量排名与续算) · [实验报告](evidence/online/a12/report.json) · [DWAC 回执](evidence/online/a12/dwac.json)
+
 ## A11 动态重估与续算
 
 [SI 重估规则](examples/revalue.si)每完成一个分支就重新比较动作的上下界，优先计算还可能改变选择的分支。6 份待定记录在新进程中续算，先给 8 再追加 40，与一次给 48 的完整状态一致。相同的 48 支限额下，动态策略比静态排序少展开 111 个子树，但重估消耗了更多执行燃料。限额 8 时有退步，暂不替换默认策略。

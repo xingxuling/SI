@@ -1,0 +1,10 @@
+(module duel
+  ; Children are ordered by observation cost then action id. Keep left on ties.
+  (clause duel ($v $i $v $i) left)
+  (clause duel ($v $i $w $j)
+    (! side (! rank left (score $v $i) (pick right $w $j))))
+  (clause side ((pick $p $v $i)) $p)
+  (clause verdict ($p z $q z) done)
+  (clause verdict ($p z $q $w) probe)
+  (clause verdict ($p $v $p $w) done)
+  (clause verdict ($p $v $q $w) probe))

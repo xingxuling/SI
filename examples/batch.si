@@ -1,0 +1,9 @@
+(module rerank
+  ; Map the unchanged A8 ceiling over a batch of possible observations.
+  (clause floors (nil) nil)
+  (clause floors ((cons $opts $tail))
+    (cons (! ceiling $opts) (! floors $tail)))
+  ; Initially all floors compete. Later only the incumbent and updated floor compete.
+  ; The original row order breaks ties. A11 race handles threats and queue choice.
+  (clause rerank (initial $rows) (! reassess $rows))
+  (clause rerank ($changed $rows) (! race (! best-bound floor $changed) $rows)))

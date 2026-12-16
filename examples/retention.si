@@ -1,0 +1,10 @@
+(module prices
+  ; Saturating priority from fuel band, prior uses and charged size band.
+  (clause boost (z $uses) $uses)
+  (clause boost ((s $work) $uses) (s (s (! boost $work $uses))))
+  (clause charge ($score z) $score)
+  (clause charge (z $size) z)
+  (clause charge ((s $score) (s $size)) (! charge $score $size))
+  (clause prices (nil) nil)
+  (clause prices ((cons (sample $fuel $uses $size) $rest))
+    (cons (! charge (! boost $fuel $uses) $size) (! prices $rest))))
