@@ -1,0 +1,10 @@
+(module inspect
+  ; A row with zero or all remaining edges fixes every incident bit.
+  (clause freedom (n0 $slots) fixed)
+  (clause freedom ($n $n) fixed)
+  (clause freedom ($n $slots) open)
+  (clause inspect (nil) accept)
+  (clause inspect ((cons (edge $p $a $b $c $d) $rest))
+    (! next-edge (! freedom $a $b) (! freedom $c $d) $p $rest))
+  (clause next-edge (open open $p $rest) $p)
+  (clause next-edge ($left $right $p $rest) (! inspect $rest)))

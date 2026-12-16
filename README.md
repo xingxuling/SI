@@ -2,6 +2,8 @@
 
 SI 在 RL E13 的执行链上生成、运行和重建计算结构。当前切片包括可变的表层构造、有限关系正逆运算、留出任务上的机制反演、图灵机转移规则生成和局部编译器自举。保留了 RL E3 的 G1–G3 谱系，以及 E13、E7、E6、E5、Stage 3 的兼容见证。
 
+[后续开发与验收计划](docs/DEVELOPMENT.md) · [技术架构与复验手册](docs/TECHNICAL.md)
+
 ## 快速开始
 
 使用 CPython 3.11，从源码运行一个递归加法示例。
@@ -13,6 +15,67 @@ python -B -m si run examples/demo.si --args-file examples/demo-args.json
 ```
 
 [示例程序](examples/demo.si) · [进入 REPL](#运行) · [融合机制](FUSION.md) · [实验边界](ENGINEERING.md)
+
+## A9 按计算额度决定是否再看一步
+
+[SI 深度规则](examples/depth.si)根据两步预测和可展开的分支数量，选择继续算第三步或结束搜索。每档 216 个合成目标，固定三步在预算 4、5、6 下分别唯一辨识 72、133、158 个，均达到穷举的辨识数量，费用仍较高。每次最多展开 48 个后续子树时，预算 6 下少辨识 4 个。提前停止也可能留下更多候选。
+
+[成本与反例](docs/TECHNICAL.md#a9-按计算额度决定深度) · [实验清单](evidence/online/a9/seal.json) · [逐组报告](evidence/online/a9/report.json) · [DWAC 回执](evidence/online/a9/dwac.json)
+
+## A8 两步前瞻
+
+[SI 前瞻规则](examples/horizon.si)在选择当前测点时，计算不同读数出现后还能做什么。每档 216 个合成目标，预算 4 和 5 时分别唯一辨识 79 和 139 个，达到穷举的辨识数量，但总费用更高。预算 6 时辨识 149 个，比穷举少 7 个。
+
+[对照与失败案例](docs/TECHNICAL.md#a8-两步前瞻) · [预设清单](evidence/online/a8/seal.json) · [逐组报告](evidence/online/a8/report.json) · [DWAC 回执](evidence/online/a8/dwac.json)
+
+## A7 由 SI 选择激励和测点
+
+[SI 规则](examples/design.si)根据候选分歧和切换费用，决定继续读、换激励再读或保留多解。每例预算 6 时，216 个合成任务中，保持原激励唯一辨识 69 个，固定追加激励 140 个，SI 144 个，穷举最优 160 个。预算 4 时 SI 比穷举少辨识 28 个，保留为候选。
+
+[费用与失败案例](docs/TECHNICAL.md#a7-联合选择激励和测点) · [固定清单](evidence/online/a7/seal.json) · [逐组报告](evidence/online/a7/report.json) · [DWAC 回执](evidence/online/a7/dwac.json)
+
+## A6 由 SI 动态选点
+
+在 216 个合成任务中，每例最多读取 3 个标量时，[SI 选点器](examples/dynamic.si)唯一辨识了 140 例，固定第三帧优先为 122 例。SI 与 Python 动态对照逐步一致。在原激励下，58 例即使读完全部位置也有多解。每例另加一次预设激励，共多读 90 个标量后，这 58 例全部唯一辨识。
+
+[技术说明](docs/TECHNICAL.md#a6-由-si-动态选点) · [固定清单](evidence/online/a6/seal.json) · [实验报告](evidence/online/a6/report.json) · [DWAC 回执](evidence/online/a6/dwac.json)
+
+## A5 跨任务迁移到波形反演
+
+沿用 A4 的 SI 生成器，为四节点波形反演生成了优先读取第三帧的规则。每例最多读 3 个标量时，162 个合成任务中父代唯一辨识 30 例，子代 73 例，固定优先第三帧也是 73 例，动态最小化最坏剩余候选数的对照为 88 例。所有策略都保留了真解。子代保留为实验版本。
+
+[复验与多解边界](docs/TECHNICAL.md#a5-波形迁移) · [预设清单](evidence/online/a5/seal.json) · [实验报告](evidence/online/a5/report.json) · [DWAC 回执](evidence/online/a5/dwac.json)
+
+## A4 从漏检生成子规则
+
+[SI 生成器](examples/regenerate.si)从 A3 的 324 次漏检生成了可执行的复核规则。在六节点实验的 2,520 次单点损坏中，父代误认 781 次，子代误认 382 次。按顺序补测同样数量的位置也误认 382 次。子代保留为候选，未替换父代。回滚后 5,400 条轨迹与原父代逐步一致。
+
+[复验与成本对照](docs/TECHNICAL.md#a4-从漏检生成子规则) · [配对报告](evidence/online/a4/report.json) · [子代镜像](evidence/online/a4/child.json) · [DWAC 回执](evidence/online/a4/dwac.json)
+
+## A3 跨拓扑与异常读数
+
+五节点实验覆盖 21 类连通图，按同构类划分后再扩增。四种策略都拒绝了测试组 10 类共 320 张陌生图。单点损坏时差异更明显。SI 的[度数复核](examples/degree-review.si)在 1,080 次损坏中漏掉了 324 次，全部对应未测位置。完整复核漏掉 0 次。未知来源的输入仍建议完整复核。
+
+[复验与结论边界](docs/TECHNICAL.md#a3-跨拓扑与异常读数) · [划分清单](evidence/online/a3/split.json) · [逐族数据](evidence/online/a3/report.json) · [DWAC 回执](evidence/online/a3/dwac.json)
+
+## A2 自适应复核
+
+[SI 选问规则](examples/adaptive.si)根据候选之间的分歧选择测量位置。在原有 54 个机制上，完整复核用 540 次测量，自适应复核用 305 次，均全部识别。19 张陌生图均返回未知。若任意改动一个读数，528 个库外扰动中有 261 个被误认。仅在下述模型假设成立时使用该优化。
+
+[适用条件与反例](docs/TECHNICAL.md#a2-自适应复核) · [实验数据](evidence/online/a2/report.json) · [DWAC 回执](evidence/online/a2/dwac.json)
+
+## A1 按需测量
+
+策略每次只能取得一个探针的读数。预算不足时停止读取，已经拿到的证据仍可用于回答。固定 G50，在 77 个合成样本上比较三种策略和 0 至 10 次测量预算。[2,541 条轨迹](evidence/online/a1/traces.json)通过独立回放。
+
+每例最多测 6 次时，单次复核识别了 54 个已知机制中的 50 个，另外 4 个预算耗尽。完整复核在这一预算下没有识别出任何已知机制。下一轮要验证怎样选择最有用的复核问题。
+
+```console
+python -B -m experiments.online.replay
+python -B -m unittest discover -s tests -p test_online.py
+```
+
+[运行与证据说明](docs/TECHNICAL.md#a1-按需测量实装) · [逐预算数据](evidence/online/a1/report.json)
 
 ## AI 实验与三语言融合
 

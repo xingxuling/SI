@@ -1,0 +1,19 @@
+(module regenerate
+  ; Count one class in small batches. The host passes the accumulator unchanged.
+  (clause tally ($key nil $n) $n)
+  (clause tally ($key (cons $key $xs) $n) (! tally $key $xs (s $n)))
+  (clause tally ($key (cons $other $xs) $n) (! tally $key $xs $n))
+  (clause ge ($n z) yes)
+  (clause ge (z (s $n)) no)
+  (clause ge ((s $n) (s $m)) (! ge $n $m))
+  (clause larger (yes $a $b) $a)
+  (clause larger (no $a $b) $b)
+  (clause pick ((score $a $n) (score $b $m))
+    (! larger (! ge $n $m) (score $a $n) (score $b $m)))
+  (clause winner ((cons $x nil)) $x)
+  (clause winner ((cons $x $xs)) (! pick $x (! winner $xs)))
+  (clause regenerate ($scores) (! emit (! winner $scores)))
+  (clause emit ((score $key (s $n)))
+    (extension recheck revisit
+      (cons (decl revisit (params $key) measure)
+       (cons (decl revisit (params "$other") skip) nil)))))

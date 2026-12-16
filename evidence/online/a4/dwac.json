@@ -1,0 +1,108 @@
+{
+  "protocol": "dwac.north-star-self-development.v0.1",
+  "status": "BOUNDED_COMPLETE",
+  "cycles": [
+    {
+      "protocol": "dwac.north-star-self-development.v0.1",
+      "north_star": {
+        "goal": "Regenerate SI guard from A3 failures and compare matched probes and parent rollback",
+        "invariants": [
+          "truthfulness-over-appearance",
+          "evidence-and-provenance-preserved",
+          "rollbackable-self-modification",
+          "open-morphology",
+          "external-high-impact-actions-require-approval"
+        ],
+        "metrics": [
+          "goal_closure_rate",
+          "external_blocker_resolution_rate",
+          "first_pass_success_rate",
+          "reality_validation_rate",
+          "repair_convergence_speed",
+          "asset_reuse_rate",
+          "human_interventions_per_goal",
+          "false_completion_rate",
+          "portfolio_items_per_cycle",
+          "autonomous_work_items_closed",
+          "mode_alternation_count",
+          "value_exhaustion_stop_rate"
+        ]
+      },
+      "decision": {
+        "protocol": "dwac.north-star-self-development.v0.1",
+        "cycle_id": "NSC-da8672bec520831d3aba",
+        "selected": {
+          "candidate_id": "SI-DEEP_DEVELOPMENT",
+          "domain": "language",
+          "problem": "Regenerate SI guard from A3 failures and compare matched probes and parent rollback",
+          "score": 0.8036,
+          "expected_goal_gain": 0.98,
+          "reuse_gain": 0.9,
+          "autonomy_gain": 0.86,
+          "evidence_gain": 0.9,
+          "implementation_cost": 0.24,
+          "regression_risk": 0.16,
+          "externally_blocked": false,
+          "evidence": [
+            "online/a4/report.json"
+          ],
+          "metadata": {}
+        },
+        "mode": "DEEP_DEVELOPMENT",
+        "reason": "one high-centrality bottleneck dominates expected North Star gain; deepen it before recompiling globally",
+        "sovereignty_gate": "AUTONOMOUS",
+        "portfolio": [
+          {
+            "candidate_id": "SI-DEEP_DEVELOPMENT",
+            "domain": "language",
+            "problem": "Regenerate SI guard from A3 failures and compare matched probes and parent rollback",
+            "score": 0.8036,
+            "expected_goal_gain": 0.98,
+            "reuse_gain": 0.9,
+            "autonomy_gain": 0.86,
+            "evidence_gain": 0.9,
+            "implementation_cost": 0.24,
+            "regression_risk": 0.16,
+            "externally_blocked": false,
+            "evidence": [
+              "online/a4/report.json"
+            ],
+            "metadata": {}
+          }
+        ],
+        "portfolio_size": 1,
+        "portfolio_score_floor": 0.578592,
+        "ranked_candidates": [
+          {
+            "candidate_id": "SI-DEEP_DEVELOPMENT",
+            "domain": "language",
+            "problem": "Regenerate SI guard from A3 failures and compare matched probes and parent rollback",
+            "score": 0.8036,
+            "expected_goal_gain": 0.98,
+            "reuse_gain": 0.9,
+            "autonomy_gain": 0.86,
+            "evidence_gain": 0.9,
+            "implementation_cost": 0.24,
+            "regression_risk": 0.16,
+            "externally_blocked": false,
+            "evidence": [
+              "online/a4/report.json"
+            ],
+            "metadata": {}
+          }
+        ]
+      },
+      "transitions": [],
+      "state": "CLOSED",
+      "reality_validated": true,
+      "evidence": [
+        "evidence/online/a4/report.json#25e78d19b3623a689bff1c8de9d9478f76bc86c1c399ff05517a0c9fb2ebfcbe",
+        "evidence/online/a4/report.json#25e78d19b3623a689bff1c8de9d9478f76bc86c1c399ff05517a0c9fb2ebfcbe",
+        "portfolio-closed:SI-DEEP_DEVELOPMENT",
+        "evidence/online/a4/report.json#25e78d19b3623a689bff1c8de9d9478f76bc86c1c399ff05517a0c9fb2ebfcbe",
+        "evidence/online/a4/report.json#25e78d19b3623a689bff1c8de9d9478f76bc86c1c399ff05517a0c9fb2ebfcbe"
+      ]
+    }
+  ],
+  "stop_reason": "MAX_CYCLES_REACHED"
+}
