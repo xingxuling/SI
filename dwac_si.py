@@ -103,6 +103,33 @@ def native_cycle(dwac, mode, callback, evidence_name, *, wave_inversion=False, e
     if fusion:
         goal = "Run native RCL feedback through SI generation and RL E13 differential validation"
     ai_review = evidence_name == "ai-review/report.json"
+    online = evidence_name == "online/a1/report.json"
+    adaptive = evidence_name == "online/a2/report.json"
+    shift = evidence_name == "online/a3/report.json"
+    regenerate = evidence_name == "online/a4/report.json"
+    transfer = evidence_name == "online/a5/report.json"
+    dynamic = evidence_name == "online/a6/report.json"
+    design = evidence_name == "online/a7/report.json"
+    horizon = evidence_name == "online/a8/report.json"
+    depth = evidence_name == "online/a9/report.json"
+    if depth:
+        goal = "Verify SI stopping and resource-gated third-step planning against exact trees"
+    if horizon:
+        goal = "Separate the effect of singleton scoring and two-step SI planning"
+    if design:
+        goal = "Check SI excitation switches, mixed costs and exhaustive decision trees"
+    if dynamic:
+        goal = "Run SI rational minimax wave selection and verify ambiguity and extra excitation"
+    if transfer:
+        goal = "Transfer SI rule generation and rollback to partial graph-wave inversion"
+    if regenerate:
+        goal = "Regenerate SI guard from A3 failures and compare matched probes and parent rollback"
+    if shift:
+        goal = "Check sealed topology splits, parameter shifts and corrupted responses"
+    if adaptive:
+        goal = "Verify SI adaptive review on G50 and quantify out-of-model failures"
+    if online:
+        goal = "Verify budgeted G50 observations against independent rational replay"
     if ai_review:
         goal = "Learn a counterexample check and verify rejection of unfamiliar graph mechanisms"
     obs = dwac.Observation("SI-WITNESS", "language", "Generated mechanisms must execute with independently checked results",
@@ -118,14 +145,50 @@ def native_cycle(dwac, mode, callback, evidence_name, *, wave_inversion=False, e
         if decision.mode.value != mode:
             raise RuntimeError("Native controller changed the requested mode")
         callback()
-        return dwac.CycleExecutionResult(dwac.CandidateState.CANDIDATE, ("evidence/" + evidence.name + "#" + sha(evidence),))
+        return dwac.CycleExecutionResult(dwac.CandidateState.CANDIDATE, ("evidence/" + evidence_name + "#" + sha(evidence),))
 
     def validate(decision, outcome):
         report = read_json(evidence)
         expected = "PASS_BOUNDED" if mode == "DEEP_DEVELOPMENT" else "PASS"
         if report["status"] != expected:
             return dwac.CycleExecutionResult(dwac.CandidateState.UNRESOLVED)
-        if ai_review:
+        if depth:
+            from experiments.depth.replay import audit
+            if audit() != report:
+                raise RuntimeError("A9 replay mismatch")
+        elif horizon:
+            from experiments.horizon.replay import audit
+            if audit() != report:
+                raise RuntimeError("A8 replay mismatch")
+        elif design:
+            from experiments.design.replay import audit
+            if audit() != report:
+                raise RuntimeError("A7 replay mismatch")
+        elif dynamic:
+            from experiments.dynamic.replay import audit
+            if audit() != report:
+                raise RuntimeError("A6 replay mismatch")
+        elif transfer:
+            from experiments.transfer.replay import audit
+            if audit() != report:
+                raise RuntimeError("A5 replay mismatch")
+        elif regenerate:
+            from experiments.regenerate.replay import audit
+            if audit() != report:
+                raise RuntimeError("A4 replay mismatch")
+        elif shift:
+            from experiments.shift.replay import audit
+            if audit() != report:
+                raise RuntimeError("A3 replay mismatch")
+        elif adaptive:
+            from experiments.adaptive.replay import audit
+            if audit() != report:
+                raise RuntimeError("A2 replay mismatch")
+        elif online:
+            from experiments.online.replay import audit
+            if audit() != report:
+                raise RuntimeError("Online replay mismatch")
+        elif ai_review:
             if any(sha(evidence.parent/name) != digest for name,digest in report["hashes"].items()):
                 raise RuntimeError("Changed AI review evidence")
         elif fusion:
@@ -178,6 +241,16 @@ def main():
     parser.add_argument("--evolve15", action="store_true")
     parser.add_argument("--fusion", action="store_true")
     parser.add_argument("--ai-review", action="store_true")
+    experiments = parser.add_mutually_exclusive_group()
+    experiments.add_argument("--online", action="store_true")
+    experiments.add_argument("--adaptive", action="store_true")
+    experiments.add_argument("--shift", action="store_true")
+    experiments.add_argument("--regenerate", action="store_true")
+    experiments.add_argument("--transfer", action="store_true")
+    experiments.add_argument("--dynamic", action="store_true")
+    experiments.add_argument("--design", action="store_true")
+    experiments.add_argument("--horizon", action="store_true")
+    experiments.add_argument("--depth", action="store_true")
     options = parser.parse_args()
     result = {}
     if options.dwac_source.is_dir():
@@ -187,6 +260,33 @@ def main():
     else:
         independent=None
         result["independentDWAC"]={"status":"BLOCKED_MISSING_CHECKOUT"}
+    if any((options.online, options.adaptive, options.shift, options.regenerate,
+            options.transfer, options.dynamic, options.design, options.horizon, options.depth)):
+        if independent is None:
+            raise RuntimeError("No pinned independent DWAC checkout")
+        if options.depth:
+            from experiments.depth.runner import run, OUT
+        elif options.horizon:
+            from experiments.horizon.runner import run, OUT
+        elif options.design:
+            from experiments.design.runner import run, OUT
+        elif options.dynamic:
+            from experiments.dynamic.runner import run, OUT
+        elif options.transfer:
+            from experiments.transfer.runner import run, OUT
+        elif options.regenerate:
+            from experiments.regenerate.runner import run, OUT
+        elif options.shift:
+            from experiments.shift.runner import run, OUT
+        elif options.adaptive:
+            from experiments.adaptive.runner import run, OUT
+        else:
+            from experiments.online.runner import run, OUT
+        name = (OUT/"report.json").relative_to(HERE/"evidence").as_posix()
+        receipt = native_cycle(independent[1], "DEEP_DEVELOPMENT", run, name)
+        (OUT/"dwac.json").write_text(json.dumps(receipt,indent=2),encoding="utf-8")
+        print(receipt["status"])
+        return
     if options.ai_review:
         if independent is None:
             raise RuntimeError("No pinned independent DWAC checkout")

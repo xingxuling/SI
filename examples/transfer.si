@@ -1,0 +1,6 @@
+(module survivors
+  ; Retain all matching operator identifiers, including observational ties.
+  (clause survivors ($reading nil) nil)
+  (clause survivors ($reading (cons (prediction $id $reading) $rest))
+    (cons $id (! survivors $reading $rest)))
+  (clause survivors ($reading (cons $other $rest)) (! survivors $reading $rest)))

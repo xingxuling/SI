@@ -1,0 +1,17 @@
+(module next-reading
+  ; Keys are opaque canonical fraction strings produced by the wave backend.
+  (clause bins (nil) nil)
+  (clause bins ((cons $x $xs)) (! bump $x (! bins $xs)))
+  (clause bump ($x nil) (cons (bucket $x (s z)) nil))
+  (clause bump ($x (cons (bucket $x $n) $rest))
+    (cons (bucket $x (s $n)) $rest))
+  (clause bump ($x (cons $other $rest))
+    (cons $other (! bump $x $rest)))
+  (clause score (nil) z)
+  (clause score ((cons (bucket $x $n) $rest))
+    (! worse $n (! score $rest)))
+  (clause next-reading ($n $columns)
+    (! progress $n (! select-probe $columns)))
+  (clause progress ($n none) exhausted)
+  (clause progress ($n (choice $p $n)) (ambiguous $n))
+  (clause progress ($n (choice $p $m)) (ask $p $m)))

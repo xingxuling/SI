@@ -1,0 +1,5 @@
+reality FrameReview {
+  reckon revisit(t : Text) -> Text = choose((t == "t3"), "measure", "skip")
+  facet row.t2 : Text = revisit("t2")
+  facet row.t3 : Text = revisit("t3")
+}

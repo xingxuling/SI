@@ -1,0 +1,16 @@
+(module deepen
+  ; The computation allowance counts eligible third-step subtrees.
+  (clause deepen ($n $n $needed $cap) shallow)
+  (clause deepen ($n $v z $cap) shallow)
+  (clause deepen ($n $v $needed $cap) (! allowed (! compare $needed $cap)))
+  (clause allowed (larger) shallow)
+  (clause allowed ($ok) deep)
+  (clause finish ((pick $p z $i)) abstain)
+  (clause finish ((pick $p $n $i)) $p)
+  ; A child contributes its best continuation value. Direct hits break ties.
+  (clause total (nil) (score z z))
+  (clause total ((cons solved $tail)) (! hit (! total $tail)))
+  (clause total ((cons (future $v) $tail)) (! accumulate $v (! total $tail)))
+  (clause deeper (nil) none)
+  (clause deeper ((cons (action $p $children) $rest))
+    (! rank $p (! total $children) (! deeper $rest))))

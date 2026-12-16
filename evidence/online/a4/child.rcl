@@ -1,0 +1,9 @@
+reality Regeneration {
+  reckon revisit(key : Text) -> Text = choose((key == "empty-empty"), "measure", "skip")
+  facet row.p0 : Text = revisit("empty-empty")
+  facet row.p1 : Text = revisit("empty-full")
+  facet row.p2 : Text = revisit("empty-open")
+  facet row.p3 : Text = revisit("full-full")
+  facet row.p4 : Text = revisit("full-open")
+  facet row.p5 : Text = revisit("open-open")
+}

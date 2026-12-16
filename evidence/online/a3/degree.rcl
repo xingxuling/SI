@@ -1,0 +1,17 @@
+reality DegreeReview {
+  reckon freedom(r : Text, s : Text) -> Text = choose((r == "n0"), "fixed", choose((r == s), "fixed", "open"))
+  facet row.p01 : Text = freedom("n0", "n1")
+  facet row.p11 : Text = freedom("n1", "n1")
+  facet row.p02 : Text = freedom("n0", "n2")
+  facet row.p12 : Text = freedom("n1", "n2")
+  facet row.p22 : Text = freedom("n2", "n2")
+  facet row.p03 : Text = freedom("n0", "n3")
+  facet row.p13 : Text = freedom("n1", "n3")
+  facet row.p23 : Text = freedom("n2", "n3")
+  facet row.p33 : Text = freedom("n3", "n3")
+  facet row.p04 : Text = freedom("n0", "n4")
+  facet row.p14 : Text = freedom("n1", "n4")
+  facet row.p24 : Text = freedom("n2", "n4")
+  facet row.p34 : Text = freedom("n3", "n4")
+  facet row.p44 : Text = freedom("n4", "n4")
+}
