@@ -112,6 +112,12 @@ def native_cycle(dwac, mode, callback, evidence_name, *, wave_inversion=False, e
     design = evidence_name == "online/a7/report.json"
     horizon = evidence_name == "online/a8/report.json"
     depth = evidence_name == "online/a9/report.json"
+    allocation = evidence_name == "online/a10/report.json"
+    revalue = evidence_name == "online/a11/report.json"
+    if revalue:
+        goal = "Revalue SI challengers after every expansion and resume bounded planning"
+    if allocation:
+        goal = "Verify selective SI branch expansion, explicit pending jobs and matched caps"
     if depth:
         goal = "Verify SI stopping and resource-gated third-step planning against exact trees"
     if horizon:
@@ -152,7 +158,15 @@ def native_cycle(dwac, mode, callback, evidence_name, *, wave_inversion=False, e
         expected = "PASS_BOUNDED" if mode == "DEEP_DEVELOPMENT" else "PASS"
         if report["status"] != expected:
             return dwac.CycleExecutionResult(dwac.CandidateState.UNRESOLVED)
-        if depth:
+        if revalue:
+            from experiments.revalue.replay import audit
+            if audit() != report:
+                raise RuntimeError("A11 replay mismatch")
+        elif allocation:
+            from experiments.allocation.replay import audit
+            if audit() != report:
+                raise RuntimeError("A10 replay mismatch")
+        elif depth:
             from experiments.depth.replay import audit
             if audit() != report:
                 raise RuntimeError("A9 replay mismatch")
@@ -251,6 +265,8 @@ def main():
     experiments.add_argument("--design", action="store_true")
     experiments.add_argument("--horizon", action="store_true")
     experiments.add_argument("--depth", action="store_true")
+    experiments.add_argument("--allocation", action="store_true")
+    experiments.add_argument("--revalue", action="store_true")
     options = parser.parse_args()
     result = {}
     if options.dwac_source.is_dir():
@@ -261,10 +277,15 @@ def main():
         independent=None
         result["independentDWAC"]={"status":"BLOCKED_MISSING_CHECKOUT"}
     if any((options.online, options.adaptive, options.shift, options.regenerate,
-            options.transfer, options.dynamic, options.design, options.horizon, options.depth)):
+            options.transfer, options.dynamic, options.design, options.horizon, options.depth,
+            options.allocation, options.revalue)):
         if independent is None:
             raise RuntimeError("No pinned independent DWAC checkout")
-        if options.depth:
+        if options.revalue:
+            from experiments.revalue.runner import run, OUT
+        elif options.allocation:
+            from experiments.allocation.runner import run, OUT
+        elif options.depth:
             from experiments.depth.runner import run, OUT
         elif options.horizon:
             from experiments.horizon.runner import run, OUT
