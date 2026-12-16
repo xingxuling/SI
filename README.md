@@ -16,6 +16,18 @@ python -B -m si run examples/demo.si --args-file examples/demo-args.json
 
 [示例程序](examples/demo.si) · [进入 REPL](#运行) · [融合机制](FUSION.md) · [实验边界](ENGINEERING.md)
 
+## A11 动态重估与续算
+
+[SI 重估规则](examples/revalue.si)每完成一个分支就重新比较动作的上下界，优先计算还可能改变选择的分支。6 份待定记录在新进程中续算，先给 8 再追加 40，与一次给 48 的完整状态一致。相同的 48 支限额下，动态策略比静态排序少展开 111 个子树，但重估消耗了更多执行燃料。限额 8 时有退步，暂不替换默认策略。
+
+[续算示例与反例](docs/TECHNICAL.md#a11-动态重估与续算) · [实验清单](evidence/online/a11/seal.json) · [对照报告](evidence/online/a11/report.json) · [DWAC 回执](evidence/online/a11/dwac.json)
+
+## A10 选择值得深入计算的分支
+
+[SI 分配规则](examples/allocation.si)用每个分支最多还能多辨识多少个目标来排序。用完额度后，未展开的分支保留已有得分和待定标记。每例观测预算 6、每次决策最多展开 8 个子树时，216 个合成目标中，整批限额辨识 160 个，按收益和按顺序展开都辨识 162 个。收益排序没有超过同额度的顺序对照。
+
+[计算成本与边界](docs/TECHNICAL.md#a10-选择性展开分支) · [实验清单](evidence/online/a10/seal.json) · [对照报告](evidence/online/a10/report.json) · [DWAC 回执](evidence/online/a10/dwac.json)
+
 ## A9 按计算额度决定是否再看一步
 
 [SI 深度规则](examples/depth.si)根据两步预测和可展开的分支数量，选择继续算第三步或结束搜索。每档 216 个合成目标，固定三步在预算 4、5、6 下分别唯一辨识 72、133、158 个，均达到穷举的辨识数量，费用仍较高。每次最多展开 48 个后续子树时，预算 6 下少辨识 4 个。提前停止也可能留下更多候选。
