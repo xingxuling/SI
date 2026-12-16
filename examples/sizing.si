@@ -1,0 +1,12 @@
+(module schedule
+  ; Compile the remaining-capacity states for each possible request weight.
+  ; A cut consumes nothing. Retry the same request in an empty batch.
+  (clause admit ($room z) (take $room))
+  (clause admit (z (s $cost)) cut)
+  (clause admit ((s $room) (s $cost)) (! admit $room $cost))
+  (clause weights ($room z) nil)
+  (clause weights ($room (s $cost))
+    (cons (! admit $room (s $cost)) (! weights $room $cost)))
+  (clause schedule (z $max) (cons (! weights z $max) nil))
+  (clause schedule ((s $room) $max)
+    (cons (! weights (s $room) $max) (! schedule $room $max))))

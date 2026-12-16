@@ -1,0 +1,12 @@
+(module revise
+  ; Learn one bounded retention state per work and size class.
+  (clause revise ($old windfall) protect)
+  (clause revise (discount gain) neutral)
+  (clause revise ($old gain) protect)
+  (clause revise (protect loss) neutral)
+  (clause revise ($old loss) discount)
+  (clause revise ($old flat) $old)
+  ; Change the admission and eviction price in both directions.
+  (clause revise (discount price) reduce)
+  (clause revise (protect price) raise)
+  (clause revise (neutral price) same))

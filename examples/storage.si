@@ -1,0 +1,11 @@
+(module choose
+  ; Index format must be reproducible before the result is known.
+  (clause choose (key $cost large $pressure) zip)
+  (clause choose (key $cost $size $pressure) raw)
+  (clause choose (value cheap $size full) recompute)
+  (clause choose (value $cost large $pressure) zip)
+  (clause choose (value $cost medium full) zip)
+  (clause choose (value $cost $size $pressure) raw)
+  ; At capacity, protect work with a higher retention price.
+  (clause choose (victim lower $size $pressure) recompute)
+  (clause choose (victim $price $size $pressure) evict))

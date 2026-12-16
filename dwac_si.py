@@ -114,7 +114,52 @@ def native_cycle(dwac, mode, callback, evidence_name, *, wave_inversion=False, e
     depth = evidence_name == "online/a9/report.json"
     allocation = evidence_name == "online/a10/report.json"
     revalue = evidence_name == "online/a11/report.json"
-    if revalue:
+    incremental = evidence_name == "online/a12/report.json"
+    batch = evidence_name == "online/a13/report.json"
+    routing = evidence_name == "online/a14/report.json"
+    workload = evidence_name == "online/a15/report.json"
+    sizing = evidence_name == "online/a16/report.json"
+    reuse = evidence_name == "online/a17/report.json"
+    rankcache = evidence_name == "online/a18/report.json"
+    first_rank = evidence_name == "online/a19/report.json"
+    artifact_load = evidence_name == "online/a20/report.json"
+    lazy = evidence_name == "online/a21/report.json"
+    bound = evidence_name == "online/a22/report.json"
+    tail = evidence_name == "online/a23/report.json"
+    retain = evidence_name == "online/a24/report.json"
+    storage = evidence_name == "online/a25/report.json"
+    feedback = evidence_name == "online/a26/report.json"
+    if feedback:
+        goal = "Audit SI online reuse learning, prior-only signals and equal-budget tails"
+    elif storage:
+        goal = "Audit SI adaptive storage, crossed equal budgets and repeated task tails"
+    elif retain:
+        goal = "Check SI cost-aware retention, repeated tail latency, peak memory and A23 parity"
+    elif tail:
+        goal = "Validate multi-call latency, CPU attribution and A22 decision parity"
+    elif bound:
+        goal = "Check SI first binding, safe reuse, warm stability and parity against A21"
+    elif lazy:
+        goal = "Validate on-demand E13, first use cost, fallback and decision parity against A20"
+    elif artifact_load:
+        goal = "Check trusted SI artifact load, startup costs, invalidation and decision parity"
+    elif first_rank:
+        goal = "Verify compiled SI first rank and matched cold and warm A18 comparisons"
+    elif rankcache:
+        goal = "Validate SI comparison invalidation, checkpoint parity and paired rerank latency"
+    elif reuse:
+        goal = "Reuse deep SI scores while preserving logical costs and resumable decisions"
+    elif sizing:
+        goal = "Schedule SI scoring batches by workload and audit paired P99 and resumability"
+    elif workload:
+        goal = "Measure structure-driven SI dispatch, cost, tails and checkpoint equivalence"
+    elif routing:
+        goal = "Verify SI planner selection, paired tail latency and checkpoint consistency"
+    elif batch:
+        goal = "Batch SI rank decisions and verify equivalence, resumption and paired latency"
+    elif incremental:
+        goal = "Maintain incremental SI priorities and compare every expansion to A11"
+    elif revalue:
         goal = "Revalue SI challengers after every expansion and resume bounded planning"
     if allocation:
         goal = "Verify selective SI branch expansion, explicit pending jobs and matched caps"
@@ -158,7 +203,67 @@ def native_cycle(dwac, mode, callback, evidence_name, *, wave_inversion=False, e
         expected = "PASS_BOUNDED" if mode == "DEEP_DEVELOPMENT" else "PASS"
         if report["status"] != expected:
             return dwac.CycleExecutionResult(dwac.CandidateState.UNRESOLVED)
-        if revalue:
+        if feedback:
+            from experiments.feedback.replay import audit
+            if audit() != report:
+                raise RuntimeError("A26 replay mismatch")
+        elif storage:
+            from experiments.storage.replay import audit
+            if audit() != report:
+                raise RuntimeError("A25 replay mismatch")
+        elif retain:
+            from experiments.retain.replay import audit
+            if audit() != report:
+                raise RuntimeError("A24 replay mismatch")
+        elif tail:
+            from experiments.tail.replay import audit
+            if audit() != report:
+                raise RuntimeError("A23 replay mismatch")
+        elif bound:
+            from experiments.bound.replay import audit
+            if audit() != report:
+                raise RuntimeError("A22 replay mismatch")
+        elif lazy:
+            from experiments.lazy.replay import audit
+            if audit() != report:
+                raise RuntimeError("A21 replay mismatch")
+        elif artifact_load:
+            from experiments.artifact.replay import audit
+            if audit() != report:
+                raise RuntimeError("A20 replay mismatch")
+        elif first_rank:
+            from experiments.first_rank.replay import audit
+            if audit() != report:
+                raise RuntimeError("A19 replay mismatch")
+        elif rankcache:
+            from experiments.rankcache.replay import audit
+            if audit() != report:
+                raise RuntimeError("A18 replay mismatch")
+        elif reuse:
+            from experiments.reuse.replay import audit
+            if audit() != report:
+                raise RuntimeError("A17 replay mismatch")
+        elif sizing:
+            from experiments.sizing.replay import audit
+            if audit() != report:
+                raise RuntimeError("A16 replay mismatch")
+        elif workload:
+            from experiments.workload.replay import audit
+            if audit() != report:
+                raise RuntimeError("A15 replay mismatch")
+        elif routing:
+            from experiments.routing.replay import audit
+            if audit() != report:
+                raise RuntimeError("A14 replay mismatch")
+        elif batch:
+            from experiments.batch.replay import audit
+            if audit() != report:
+                raise RuntimeError("A13 replay mismatch")
+        elif incremental:
+            from experiments.incremental.replay import audit
+            if audit() != report:
+                raise RuntimeError("A12 replay mismatch")
+        elif revalue:
             from experiments.revalue.replay import audit
             if audit() != report:
                 raise RuntimeError("A11 replay mismatch")
@@ -266,6 +371,37 @@ def main():
     experiments.add_argument("--horizon", action="store_true")
     experiments.add_argument("--depth", action="store_true")
     experiments.add_argument("--allocation", action="store_true")
+    experiments.add_argument("--reuse-audit", action="store_true")
+    experiments.add_argument("--feedback", action="store_true")
+    experiments.add_argument("--feedback-audit", action="store_true")
+    experiments.add_argument("--storage", action="store_true")
+    experiments.add_argument("--storage-audit", action="store_true")
+    experiments.add_argument("--retain", action="store_true")
+    experiments.add_argument("--retain-warm", action="store_true")
+    experiments.add_argument("--retain-audit", action="store_true")
+    experiments.add_argument("--tail", action="store_true")
+    experiments.add_argument("--tail-warm", action="store_true")
+    experiments.add_argument("--tail-audit", action="store_true")
+    experiments.add_argument("--bound", action="store_true")
+    experiments.add_argument("--bound-warm", action="store_true")
+    experiments.add_argument("--bound-audit", action="store_true")
+    experiments.add_argument("--lazy", action="store_true")
+    experiments.add_argument("--lazy-warm", action="store_true")
+    experiments.add_argument("--lazy-audit", action="store_true")
+    experiments.add_argument("--artifact-load", action="store_true")
+    experiments.add_argument("--artifact-warm", action="store_true")
+    experiments.add_argument("--artifact-audit", action="store_true")
+    experiments.add_argument("--first-rank", action="store_true")
+    experiments.add_argument("--first-rank-warm", action="store_true")
+    experiments.add_argument("--first-rank-audit", action="store_true")
+    experiments.add_argument("--rankcache", action="store_true")
+    experiments.add_argument("--rankcache-audit", action="store_true")
+    experiments.add_argument("--reuse", action="store_true")
+    experiments.add_argument("--sizing", action="store_true")
+    experiments.add_argument("--workload", action="store_true")
+    experiments.add_argument("--routing", action="store_true")
+    experiments.add_argument("--batch", action="store_true")
+    experiments.add_argument("--incremental", action="store_true")
     experiments.add_argument("--revalue", action="store_true")
     options = parser.parse_args()
     result = {}
@@ -278,10 +414,79 @@ def main():
         result["independentDWAC"]={"status":"BLOCKED_MISSING_CHECKOUT"}
     if any((options.online, options.adaptive, options.shift, options.regenerate,
             options.transfer, options.dynamic, options.design, options.horizon, options.depth,
-            options.allocation, options.revalue)):
+            options.allocation, options.revalue, options.incremental, options.batch, options.routing, options.workload, options.sizing, options.reuse, options.reuse_audit,
+            options.rankcache, options.rankcache_audit, options.first_rank,
+            options.first_rank_warm, options.first_rank_audit, options.artifact_load,
+            options.artifact_warm, options.artifact_audit, options.lazy, options.lazy_warm, options.lazy_audit,
+            options.bound, options.bound_warm, options.bound_audit,
+            options.tail, options.tail_warm, options.tail_audit,
+            options.retain, options.retain_warm, options.retain_audit,
+            options.storage, options.storage_audit, options.feedback, options.feedback_audit)):
         if independent is None:
             raise RuntimeError("No pinned independent DWAC checkout")
-        if options.revalue:
+        if options.feedback_audit:
+            from experiments.feedback.replay import verify_archive as run, OUT
+        elif options.feedback:
+            from experiments.feedback.replay import run, OUT
+        elif options.storage_audit:
+            from experiments.storage.replay import verify_archive as run, OUT
+        elif options.storage:
+            from experiments.storage.replay import run, OUT
+        elif options.retain_audit:
+            from experiments.retain.runner import verify_archive as run, OUT
+        elif options.retain_warm:
+            from experiments.retain.runner import warm_trials as run, OUT
+        elif options.retain:
+            from experiments.retain.runner import run, OUT
+        elif options.tail_audit:
+            from experiments.tail.runner import verify_archive as run, OUT
+        elif options.tail_warm:
+            from experiments.tail.runner import warm_trials as run, OUT
+        elif options.tail:
+            from experiments.tail.runner import run, OUT
+        elif options.bound_audit:
+            from experiments.bound.runner import verify_archive as run, OUT
+        elif options.bound_warm:
+            from experiments.bound.runner import warm_trials as run, OUT
+        elif options.bound:
+            from experiments.bound.runner import run, OUT
+        elif options.lazy_audit:
+            from experiments.lazy.runner import verify_archive as run, OUT
+        elif options.lazy_warm:
+            from experiments.lazy.runner import warm_trials as run, OUT
+        elif options.lazy:
+            from experiments.lazy.runner import run, OUT
+        elif options.artifact_audit:
+            from experiments.artifact.runner import verify_archive as run, OUT
+        elif options.artifact_warm:
+            from experiments.artifact.runner import warm_trials as run, OUT
+        elif options.artifact_load:
+            from experiments.artifact.runner import run, OUT
+        elif options.first_rank_audit:
+            from experiments.first_rank.runner import verify_archive as run, OUT
+        elif options.first_rank_warm:
+            from experiments.first_rank.runner import warm_trials as run, OUT
+        elif options.first_rank:
+            from experiments.first_rank.runner import run, OUT
+        elif options.rankcache_audit:
+            from experiments.rankcache.runner import verify_archive as run, OUT
+        elif options.rankcache:
+            from experiments.rankcache.runner import run, OUT
+        elif options.reuse_audit:
+            from experiments.reuse.runner import verify_archive as run, OUT
+        elif options.reuse:
+            from experiments.reuse.runner import run, OUT
+        elif options.sizing:
+            from experiments.sizing.runner import run, OUT
+        elif options.workload:
+            from experiments.workload.runner import run, OUT
+        elif options.routing:
+            from experiments.routing.runner import run, OUT
+        elif options.batch:
+            from experiments.batch.runner import run, OUT
+        elif options.incremental:
+            from experiments.incremental.runner import run, OUT
+        elif options.revalue:
             from experiments.revalue.runner import run, OUT
         elif options.allocation:
             from experiments.allocation.runner import run, OUT

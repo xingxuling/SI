@@ -1,0 +1,16 @@
+(module deep
+  ; A continuation exports only its best score. Keep outer action order and ties intact.
+  (clause deep ($program) (! fold-deep $program z z nil))
+  (clause fold-deep (nil $sum $best $values) (answer (! worse $sum $best) $values))
+  (clause fold-deep ((cons (start $hits) $rest) $sum $best $values)
+    (! fold-deep $rest $hits (! worse $sum $best) $values))
+  (clause fold-deep ((cons (known $v) $rest) $sum $best $values)
+    (! fold-deep $rest (! add $v $sum) $best $values))
+  (clause fold-deep ((cons (reuse $index) $rest) $sum $best $values)
+    (! fold-deep $rest (! add (! prior $index $values) $sum) $best $values))
+  (clause fold-deep ((cons (score-new $options) $rest) $sum $best $values)
+    (! save-deep (! ceiling $options) $rest $sum $best $values))
+  (clause save-deep ($v $rest $sum $best $values)
+    (! fold-deep $rest (! add $v $sum) $best (cons $v $values)))
+  (clause prior (z (cons $v $tail)) $v)
+  (clause prior ((s $n) (cons $v $tail)) (! prior $n $tail)))

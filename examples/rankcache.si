@@ -1,0 +1,29 @@
+(module ordinals
+  ; Bounded natural comparison. Row x contains the order of x against 0..n.
+  (clause repeat-order ($v z $tail) $tail)
+  (clause repeat-order ($v (s $n) $tail) (cons $v (! repeat-order $v $n $tail)))
+  (clause ordinal-row ($x $rest)
+    (! repeat-order greater $x (cons equal (! repeat-order smaller $rest nil))))
+  (clause matrix ($x z) (cons (! ordinal-row $x z) nil))
+  (clause matrix ($x (s $n))
+    (cons (! ordinal-row $x (s $n)) (! matrix (s $x) $n)))
+  (clause ordinals ($n) (! matrix z $n))
+
+  ; Compile every finite input pattern once, including invalidation.
+  (clause compile-rank (nil) nil)
+  (clause compile-rank ((cons (case $a $b $c $d) $xs))
+    (cons (entry (! prefer $a $b left right)
+                 (! validate-pair $c $d)
+                 (! effective $c $d)
+                 (! disposition $c $d))
+          (! compile-rank $xs)))
+  ; c,d = unchanged left and right signatures
+  (clause validate-pair (yes yes) keep)
+  (clause validate-pair ($a $b) refresh)
+  ; c,d = positive leader, this leaf is leader
+  (clause effective (yes yes) lower)
+  (clause effective ($a $b) upper)
+  ; c,d = positive leader, upper winner is leader (or all zero if no leader)
+  (clause disposition (yes yes) done)
+  (clause disposition (no yes) abstain)
+  (clause disposition ($a $b) probe))
