@@ -1,0 +1,13 @@
+(module recover
+  (clause recover ($name (cons (obs $x $y $first) (cons (obs $y $x $second) nil)))
+    (! choose (! distinct $x $y) $name $x $y $first $second))
+  (clause distinct ($x $x) no)
+  (clause distinct ($x $y) yes)
+  (clause choose (no $name $x $y $first $second) ambiguous)
+  (clause choose (yes $name $x $y (pair $x $y) (pair $y $x))
+    (program $name (cons (decl $name (params "$a" "$b") (pair "$a" "$b")) nil)))
+  (clause choose (yes $name $x $y (pair $y $x) (pair $x $y))
+    (program $name (cons (decl $name (params "$a" "$b") (pair "$b" "$a")) nil)))
+  (clause choose (yes $name $x $y (pair $x $x) (pair $y $y))
+    (program $name (cons (decl $name (params "$a" "$b") (pair "$a" "$a")) nil)))
+  (clause choose (yes $name $x $y $first $second) outside-family))

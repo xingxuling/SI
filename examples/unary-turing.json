@@ -1,0 +1,9 @@
+{
+  "format": "si.machine-spec.v0.1-candidate",
+  "transitions": [
+    ["move", "scan", "one", "one", "right", "scan"],
+    ["move", "scan", "blank", "one", "stay", "done"],
+    ["halt-state", "done"]
+  ],
+  "initial": ["cfg", "scan", "nil", "one", ["cons", "one", "nil"]]
+}

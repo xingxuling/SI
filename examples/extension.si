@@ -1,0 +1,5 @@
+(module derive-extension
+  (clause derive-extension ($alias $name $yes $no)
+    (extension $alias $name
+      (cons (decl $name (params (ok "$x")) (classified $yes "$x"))
+       (cons (decl $name (params "$x") (classified $no "$x")) nil)))))

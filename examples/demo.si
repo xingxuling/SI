@@ -1,0 +1,3 @@
+(module demo
+  (import relations)
+  (典 demo ($x $y) (output (! add $x $y) (点 (candidate contains-world)))))

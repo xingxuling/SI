@@ -1,0 +1,151 @@
+{
+  "format": "rl.dwac-execution.v0.1-candidate",
+  "localAcceptance": {
+    "command": [
+      "python",
+      "-B",
+      "e3_acceptance.py"
+    ],
+    "returnCode": 0,
+    "stderr": "",
+    "stdout": "{\"status\": \"PASS\", \"mappings\": [\"\\u6620\", \"\\u7ec7\"], \"heldoutMatched\": 6, \"g1Unresolved\": 6, \"g2Executed\": 6, \"g1Root\": \"b72398c039f922fc46a2f236bede45577a23f65b41d0c82278321792bb028d3c\", \"g2Root\": \"95dc9d46fbafe74b82f95efacc92922a5ca07591edd07ed7a96b9274b317e0db\", \"generationRuleSteps\": 59, \"continuation\": {\"g1Status\": \"UNRESOLVED\", \"g2Status\": \"NORMAL_FORM\", \"observationsViaG2\": 2, \"trialValue\": [\"N\", [\"N\", [\"N\", \"R\", \"M\"], \"R\"], [\"N\", \"R\", [\"N\", \"R\", \"M\"]]], \"newRuleAfterRollback\": \"UNRESOLVED\", \"rollbackExact\": true, \"oldRulePreserved\": true}, \"controls\": {\"withoutEmissionRule\": \"UNRESOLVED\", \"withoutInheritedCrossRule\": \"UNRESOLVED\", \"withoutStructuralContraction\": \"UNRESOLVED\", \"contradictoryEvidence\": \"UNRESOLVED\", \"fuelLimit\": \"PAUSED_BUDGET\", \"staleAdoption\": \"STALE_PARENT\", \"resealedFabricatedRun\": \"INVALID_RUN\", \"outsideShapeCarrier\": \"TYPE_MISMATCH\"}, \"contraction\": [{\"marker\": \"\\u7ec7\", \"observationOutputNodes\": 14, \"reusableTemplateNodes\": 7, \"rawOutputBytes\": 69, \"fullGeneratedRuleBytes\": 184}, {\"marker\": \"\\u6620\", \"observationOutputNodes\": 10, \"reusableTemplateNodes\": 5, \"rawOutputBytes\": 49, \"fullGeneratedRuleBytes\": 163}], \"cliInvocations\": 40}"
+  },
+  "moduleSha256": {
+    "four_mode_router": "feec830b66b404c243f3bb4c3d2c66706429c670a0f4c396dee6246d5363ee44",
+    "north_star_self_development": "3a263528f474cd2e7d318157db38b65e08683c22d8df4f2315010759a497ab86"
+  },
+  "policy": {
+    "alternateModes": false,
+    "maxCycles": 1
+  },
+  "receipt": {
+    "cycles": [
+      {
+        "decision": {
+          "cycle_id": "NSC-0301a6fc129bb41e3b80",
+          "mode": "DEEP_DEVELOPMENT",
+          "portfolio": [
+            {
+              "autonomy_gain": 0.82,
+              "candidate_id": "RL-E3",
+              "domain": "rl",
+              "evidence": [
+                "RL specification E3; combine, cross, and contract trace"
+              ],
+              "evidence_gain": 0.9,
+              "expected_goal_gain": 0.98,
+              "externally_blocked": false,
+              "implementation_cost": 0.28,
+              "metadata": {},
+              "problem": "execute generated Shape mappings and separate held-out and host evidence",
+              "regression_risk": 0.18,
+              "reuse_gain": 0.88,
+              "score": 0.7864
+            }
+          ],
+          "portfolio_score_floor": 0.566208,
+          "portfolio_size": 1,
+          "protocol": "dwac.north-star-self-development.v0.1",
+          "ranked_candidates": [
+            {
+              "autonomy_gain": 0.82,
+              "candidate_id": "RL-E3",
+              "domain": "rl",
+              "evidence": [
+                "RL specification E3; combine, cross, and contract trace"
+              ],
+              "evidence_gain": 0.9,
+              "expected_goal_gain": 0.98,
+              "externally_blocked": false,
+              "implementation_cost": 0.28,
+              "metadata": {},
+              "problem": "execute generated Shape mappings and separate held-out and host evidence",
+              "regression_risk": 0.18,
+              "reuse_gain": 0.88,
+              "score": 0.7864
+            }
+          ],
+          "reason": "one high-centrality bottleneck dominates expected North Star gain; deepen it before recompiling globally",
+          "selected": {
+            "autonomy_gain": 0.82,
+            "candidate_id": "RL-E3",
+            "domain": "rl",
+            "evidence": [
+              "RL specification E3; combine, cross, and contract trace"
+            ],
+            "evidence_gain": 0.9,
+            "expected_goal_gain": 0.98,
+            "externally_blocked": false,
+            "implementation_cost": 0.28,
+            "metadata": {},
+            "problem": "execute generated Shape mappings and separate held-out and host evidence",
+            "regression_risk": 0.18,
+            "reuse_gain": 0.88,
+            "score": 0.7864
+          },
+          "sovereignty_gate": "AUTONOMOUS"
+        },
+        "evidence": [
+          "evidence/e3/acceptance.json#d458adf61db4e46f69aa9271bc3e61e7ebd93e735255979730c226b1a2d08290",
+          "evidence/e3/acceptance.json#d458adf61db4e46f69aa9271bc3e61e7ebd93e735255979730c226b1a2d08290",
+          "portfolio-closed:RL-E3",
+          "evidence/e3/acceptance.json#d458adf61db4e46f69aa9271bc3e61e7ebd93e735255979730c226b1a2d08290",
+          "evidence/e3/acceptance.json#d458adf61db4e46f69aa9271bc3e61e7ebd93e735255979730c226b1a2d08290"
+        ],
+        "north_star": {
+          "goal": "RL v0.1 reference prototype with replayable E3 witnesses",
+          "invariants": [
+            "truthfulness-over-appearance",
+            "evidence-and-provenance-preserved",
+            "rollbackable-self-modification",
+            "open-morphology",
+            "external-high-impact-actions-require-approval"
+          ],
+          "metrics": [
+            "goal_closure_rate",
+            "external_blocker_resolution_rate",
+            "first_pass_success_rate",
+            "reality_validation_rate",
+            "repair_convergence_speed",
+            "asset_reuse_rate",
+            "human_interventions_per_goal",
+            "false_completion_rate",
+            "portfolio_items_per_cycle",
+            "autonomous_work_items_closed",
+            "mode_alternation_count",
+            "value_exhaustion_stop_rate"
+          ]
+        },
+        "protocol": "dwac.north-star-self-development.v0.1",
+        "reality_validated": true,
+        "state": "CLOSED",
+        "transitions": []
+      }
+    ],
+    "protocol": "dwac.north-star-self-development.v0.1",
+    "status": "BOUNDED_COMPLETE",
+    "stop_reason": "MAX_CYCLES_REACHED"
+  },
+  "result": "PASS",
+  "route": {
+    "mode": "DEEP_DEVELOPMENT",
+    "reason": "one evidence-rich central bottleneck dominates; deepen before recompiling globally",
+    "scores": {
+      "DEEP_DEVELOPMENT": 0.8665,
+      "NORTH_STAR": 0.735,
+      "NORTH_STAR_BURST": 0.52,
+      "WHOLE_ARTIFACT": 0.282
+    }
+  },
+  "scope": "Native DWAC scheduling with Codex-authored local E3 execution and validation",
+  "signals": {
+    "adjacent_work_count": 1,
+    "artifact_pressure": 0.3,
+    "bottleneck_centrality": 0.97,
+    "breadth": 0.38,
+    "direction_stability": 0.7,
+    "evidence_density": 0.8,
+    "urgency": 0.25
+  },
+  "taoxArchiveSha256": "17369d5a2fea876df445a74ae1eb9b17c2de3882c5da5c9feba3d7a05955b066"
+}

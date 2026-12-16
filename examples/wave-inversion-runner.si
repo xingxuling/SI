@@ -1,0 +1,11 @@
+(module advance-wave
+  ; Both frames carry a common denominator 2^scale. Each transition
+  ; increments the scale and therefore needs only exact integer arithmetic.
+  (clause advance-wave ((dyadic $scale $past $now))
+    (! advance-state (s $scale) $past $now (! recovered-matrix)))
+  (clause advance-state ($scale $past $now $matrix)
+    (dyadic $scale (! inv-double $now) (! matrix-apply $matrix (! append $now $past))))
+  (clause rewind-wave ((dyadic $scale $now $next))
+    (! rewind-state (s $scale) $now $next (! recovered-matrix)))
+  (clause rewind-state ($scale $now $next $matrix)
+    (dyadic $scale (! matrix-apply $matrix (! append $now $next)) (! inv-double $now))))

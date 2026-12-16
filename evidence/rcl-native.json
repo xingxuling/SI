@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "byteLength": 422,
+  "bytecodeSha256": "1b1488ebbb04366e5b719885fe010fd221f96bfc098c3cd4dd2b14011fd0e8da",
+  "program": "SIProjection",
+  "sourceRoot": "c633fb26f5a87010ad41f1419f971cc2141b96122bf95633f16a982d0f4d89bf",
+  "stringCount": 10,
+  "numberCount": 0,
+  "instructionCount": 9,
+  "nativeRun": {
+    "status": "ok",
+    "state": {
+      "si.count": "1",
+      "si.edge0.source": "vertex-a",
+      "si.edge0.target": "vertex-c",
+      "si.root": "17ebedd41618f2d7bf6401e03b4d150f071f2541a18258ff389b06c13315ca56"
+    },
+    "projections": [],
+    "historyLength": 0
+  }
+}
